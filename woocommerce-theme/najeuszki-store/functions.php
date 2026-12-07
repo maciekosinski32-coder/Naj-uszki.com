@@ -37,3 +37,21 @@ function najeuszki_store_cart_link() {
         absint(WC()->cart ? WC()->cart->get_cart_contents_count() : 0)
     );
 }
+
+/**
+ * Create the starter product categories once WooCommerce is active.
+ */
+function najeuszki_store_seed_product_categories() {
+    if (!taxonomy_exists('product_cat')) { return; }
+    $categories = array(
+        'ubrania' => 'Ubrania',
+        'buty' => 'Buty',
+        'akcesoria' => 'Akcesoria',
+    );
+    foreach ($categories as $slug => $name) {
+        if (!term_exists($slug, 'product_cat')) {
+            wp_insert_term($name, 'product_cat', array('slug' => $slug));
+        }
+    }
+}
+add_action('init', 'najeuszki_store_seed_product_categories', 30);
