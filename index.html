@@ -360,6 +360,45 @@ body.intro-open{overflow:hidden}
  .timeline-brand-logo{width:120px!important;height:52px!important}
 }
 </style>
+<style>
+/* Final monitor logo fit: keep the mark fully inside the computer display */
+.brand-history-image{position:relative!important;overflow:hidden!important}
+.monitor-brand{
+ position:absolute!important;
+ left:1.2%!important;
+ top:33.2%!important;
+ width:21.5%!important;
+ height:7.2%!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:2px!important;
+ box-sizing:border-box!important;
+ background:#050505!important;
+ border-radius:2px!important;
+ transform:none!important;
+ overflow:hidden!important;
+ z-index:5!important;
+}
+.monitor-brand img{
+ display:block!important;
+ width:78%!important;
+ max-width:100%!important;
+ height:88%!important;
+ max-height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ filter:none!important;
+}
+@media(max-width:850px){
+ .monitor-brand{left:1.2%!important;top:33.2%!important;width:21.5%!important;height:7.2%!important}
+ .monitor-brand img{width:78%!important}
+}
+@media(max-width:520px){
+ .monitor-brand{left:1.2%!important;top:33.2%!important;width:21.5%!important;height:7.2%!important;padding:1px!important}
+ .monitor-brand img{width:76%!important;height:86%!important}
+}
+</style>
 </head>
 <body class="intro-open">
 <div id="introSplash" role="dialog" aria-label="Witamy w Naj£€uszki.com"><img class="intro-wordmark" src="logo-naj-euszki-transparent.png" alt="Logo Naj£€uszki.com"><img class="intro-photo" src="historia-2001.png" alt="Naj£€uszki.com — nasza historia"><button class="intro-enter" id="introEnter" type="button">Wejdź do sklepu →</button><button class="intro-skip" id="introSkip" type="button">Pomiń</button></div>
