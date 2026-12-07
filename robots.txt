@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://maciekosinski32-coder.github.io/Naj-uszki.com/sitemap.xml
+
+# Deployment refresh for Google Search Console verification
