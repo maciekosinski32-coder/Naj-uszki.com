@@ -430,6 +430,20 @@ body.intro-open{overflow:hidden}
 </style>
 
 <meta name="google-site-verification" content="523RYil0jMnJ3qvzSphoTjxOVHr67a7B5RX6_tSQY1E" />
+
+<style id="brand-logo-size-fix">
+/* Poprawka logo marki — większy, czytelny znak w nagłówku i na ekranie powitalnym */
+.nav .logo img{width:232px!important;height:98px!important;object-fit:contain!important}
+.nav{min-height:112px}
+#introSplash .intro-wordmark{width:min(120vw,680px)!important;max-height:clamp(125px,24vh,190px)!important;margin:clamp(18px,3.5vh,34px) auto 12px!important}
+@media(max-width:600px){
+  .nav .logo img{width:174px!important;height:76px!important}
+  .nav{min-height:88px;padding:10px 12px!important}
+  #introSplash .intro-wordmark{width:min(104vw,520px)!important;max-height:132px!important;margin:18px auto 10px!important}
+}
+@media(max-width:380px){.nav .logo img{width:150px!important;height:68px!important}}
+</style>
+
 </head>
 <body class="intro-open">
 <div id="introSplash" role="dialog" aria-label="Witamy w Naj£€uszki.com"><img class="intro-wordmark" src="logo-naj-euszki-transparent.png" alt="Logo Naj£€uszki.com"><div class="intro-photo-wrap"><img class="intro-photo" src="historia-2001.png" alt="Naj£€uszki.com — nasza historia"><div class="intro-monitor-brand" aria-hidden="true"><img src="logo-naj-euszki-transparent.png" alt=""></div></div><button class="intro-enter" id="introEnter" type="button">Wejdź do sklepu →</button><button class="intro-skip" id="introSkip" type="button">Pomiń</button></div>
