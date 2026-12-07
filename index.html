@@ -1,41 +1,463 @@
 <!doctype html>
-<!-- Naj£€uszki.com | deploy refresh -->
 <html lang="pl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Naj£€uszki.com — streetwear, który robi wrażenie.">
-<title>Naj£€uszki.com — Ciuszki, które robią wrażenie</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Naj£€uszki.com — nowoczesny sklep internetowy.">
+<title>Naj£€uszki.com — sklep premium</title>
 <style>
-:root{--red:#c8102e;--ink:#171717;--muted:#777;--line:#e8e8e8;--paper:#fff;--soft:#f7f5f4}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);font:15px/1.5 Arial,Helvetica,sans-serif}button,input{font:inherit}button{cursor:pointer}.top{background:var(--red);color:white;text-align:center;padding:9px;font-size:12px;font-weight:800;letter-spacing:.12em}header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}.nav{max-width:1280px;margin:auto;padding:16px 22px;display:flex;align-items:center;gap:25px}.brand{font-weight:1000;font-size:25px;letter-spacing:-1.5px;white-space:nowrap}.brand span{color:var(--red)}nav{display:flex;gap:22px;margin:auto}nav a{color:inherit;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.1em}.nav button,.btn{border:1px solid var(--ink);background:#fff;padding:11px 16px;font-weight:800}.btn.red{background:var(--red);border-color:var(--red);color:#fff}.hero{max-width:1280px;margin:18px auto;padding:0 22px}.hero-in{min-height:440px;background:linear-gradient(110deg,#161616 0%,#292929 48%,#7b151f 100%);color:#fff;padding:60px;display:flex;align-items:center;position:relative;overflow:hidden}.hero-in:after{content:"STREET / WEAR";position:absolute;right:-25px;bottom:15px;font-size:clamp(55px,12vw,150px);font-weight:1000;letter-spacing:-.08em;color:#ffffff12;white-space:nowrap}.eyebrow{font-size:11px;letter-spacing:.25em;color:#ffb6c1;font-weight:800}.hero h1{font-size:clamp(42px,7vw,82px);line-height:.95;letter-spacing:-.06em;max-width:650px;margin:18px 0}.hero p{color:#ddd;max-width:440px}.hero .btn{margin-top:14px;position:relative;z-index:1}.wrap{max-width:1280px;margin:auto;padding:48px 22px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:22px}.section-head h2{font-size:32px;letter-spacing:-1px;margin:0;text-transform:uppercase}.section-head p{color:var(--muted);margin:0}.filters{display:flex;gap:9px;overflow:auto;padding-bottom:18px}.filters button{white-space:nowrap;background:#fff;border:1px solid #ddd;padding:9px 15px;font-size:12px;font-weight:800}.filters button.active{background:#171717;color:white;border-color:#171717}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.product{border:1px solid var(--line);background:#fff;min-width:0}.visual{height:250px;display:grid;place-items:center;background:linear-gradient(145deg,#eee,#c9c9c9);position:relative;overflow:hidden}.visual:before{content:attr(data-mark);font-size:clamp(28px,4vw,48px);font-weight:1000;letter-spacing:-3px;color:#ffffffd9;text-shadow:0 2px 18px #0003}.product:nth-child(3n+2) .visual{background:linear-gradient(145deg,#ddd,#777)}.product:nth-child(3n) .visual{background:linear-gradient(145deg,#eee0e0,#a76c72)}.tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;padding:5px 8px;font-size:10px;font-weight:900}.pinfo{padding:14px}.pinfo h3{font-size:14px;margin:0 0 5px}.pinfo p{font-size:12px;color:var(--muted);margin:0 0 10px}.price{font-weight:900}.pinfo button{width:100%;margin-top:12px;background:#171717;color:#fff;border:0;padding:11px;font-size:11px;font-weight:900;letter-spacing:.08em}.benefits{background:var(--soft);border-block:1px solid var(--line)}.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.benefit{padding:8px 0}.benefit b{display:block;font-size:16px;text-transform:uppercase}.benefit span{color:var(--muted);font-size:13px}.story{display:grid;grid-template-columns:1fr 1fr;gap:38px;align-items:center}.story-art{min-height:280px;background:linear-gradient(135deg,#171717,#c8102e);display:grid;place-items:center;color:#fff;font-size:clamp(45px,7vw,90px);font-weight:1000;letter-spacing:-.08em}.story h2{font-size:36px;line-height:1.05}.story p{color:#666}.promo{background:#171717;color:#fff;padding:35px;display:flex;align-items:center;justify-content:space-between;gap:20px}.promo strong{font-size:30px}.promo code{background:#fff;color:#171717;padding:9px 13px;font-weight:900}footer{background:#111;color:#fff;padding:38px 22px}.foot{max-width:1280px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.foot p{color:#aaa;font-size:13px}.drawer{display:none;position:fixed;inset:0;background:#0008;z-index:10;justify-content:flex-end}.drawer.open{display:flex}.panel{background:#fff;width:min(440px,100%);height:100%;padding:24px;overflow:auto}.panel-head{display:flex;justify-content:space-between;align-items:center}.cartline{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:15px 0;gap:12px}.cartline button{border:0;background:none;color:var(--red)}.checkout{width:100%;padding:14px;background:#171717;color:#fff;border:0;font-weight:900;margin-top:18px}.note{font-size:12px;color:#777}.empty{padding:35px 0;color:#777}
-@media(max-width:850px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.visual{height:200px}.story{grid-template-columns:1fr}.hero-in{padding:36px 25px;min-height:370px}.benefit-grid{grid-template-columns:1fr}.promo{display:block}.promo code{display:inline-block;margin-top:12px}}
-@media(max-width:430px){.brand{font-size:21px}.nav{padding:13px}.hero{padding:0 12px}.wrap{padding:36px 14px}.grid{gap:9px}.visual{height:160px}.pinfo{padding:10px}.section-head h2{font-size:25px}}
-</style></head>
-<body>
-<div class="top">NOWA KOLEKCJA • STREETWEAR BEZ KOMPROMISÓW</div>
-<header><div class="nav"><div class="brand">NAJ<span>£€</span>USZKI.COM</div><nav><a href="#sklep">SKLEP</a><a href="#historia">O NAS</a><a href="#kontakt">KONTAKT</a></nav><button onclick="openCart()">KOSZYK (<span id="count">0</span>)</button></div></header>
-<section class="hero"><div class="hero-in"><div><div class="eyebrow">CIUSZKI, KTÓRE ROBIĄ WRAŻENIE</div><h1>TWÓJ STYL.<br>TWOJE ZASADY.</h1><p>Streetwear z charakterem. Odkryj wyraziste fasony i zbuduj look, który mówi za Ciebie.</p><a class="btn red" href="#sklep">ODKRYJ KOLEKCJĘ →</a></div></div></section>
-<section class="wrap" id="sklep"><div class="section-head"><div><div class="eyebrow">WYBIERZ SWÓJ LOOK</div><h2>NAJNOWSZA KOLEKCJA</h2></div><p>Wybrane modele streetwear</p></div><div class="filters"><button class="active" onclick="filter('Wszystko',this)">WSZYSTKO</button><button onclick="filter('Bluzy',this)">BLUZY</button><button onclick="filter('Kurtki',this)">KURTKI</button><button onclick="filter('Obuwie',this)">OBUWIE</button></div><div class="grid" id="products"></div></section>
-<section class="benefits"><div class="wrap benefit-grid"><div class="benefit"><b>✦ Mocny styl</b><span>Wyraziste inspiracje streetwear</span></div><div class="benefit"><b>✦ Wygodne zakupy</b><span>Przejrzysty wybór i koszyk</span></div><div class="benefit"><b>✦ Bądź na bieżąco</b><span>Nowości i kolejne dropy</span></div></div></section>
-<section class="wrap" id="historia"><div class="story"><div class="story-art">N£€.</div><div><div class="eyebrow">NASZA FILOZOFIA</div><h2>UBRANIA, KTÓRE MAJĄ CHARAKTER.</h2><p>Naj£€uszki.com to projekt zbudowany wokół miejskiego stylu, mocnych detali i swobody wyrażania siebie. Stawiamy na selekcję fasonów, które przyciągają uwagę i pozwalają tworzyć własne zestawy.</p><a class="btn" href="#sklep">ZOBACZ PRODUKTY</a></div></div></section>
-<section class="wrap"><div class="promo"><div><div class="eyebrow">NA DOBRY POCZĄTEK</div><strong>25% RABATU NA START*</strong><p class="note" style="color:#ccc">*Kod demonstracyjny — warunki i naliczanie rabatu wymagają wdrożenia w sklepie produkcyjnym.</p></div><code>WITAJ25</code></div></section>
-<footer id="kontakt"><div class="foot"><div><div class="brand">NAJ<span>£€</span>USZKI.COM</div><p>Ciuszki, które robią wrażenie.</p></div><div><b>KONTAKT</b><p>Dodaj tutaj firmowy adres e-mail i dane sprzedawcy przed uruchomieniem sprzedaży.</p></div><div><b>INFORMACJE</b><p>Regulamin • Dostawa i zwroty • Polityka prywatności</p></div></div></footer>
-<div class="drawer" id="drawer" onclick="if(event.target===this)closeCart()"><div class="panel"><div class="panel-head"><h2>TWÓJ KOSZYK</h2><button onclick="closeCart()">✕</button></div><div id="cart"></div><p class="note">To demonstracyjny koszyk. Nie wysyła zamówień ani płatności.</p><button class="checkout" onclick="alert('To wersja demonstracyjna — przed sprzedażą trzeba podłączyć obsługę zamówień i płatności.')">PRZEJDŹ DO ZAMÓWIENIA</button></div></div>
+:root{--ink:#111;--muted:#777;--line:#e7e7e7;--paper:#fff;--soft:#f5f5f5;--accent:#d9ff00}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:14px/1.45 Arial,Helvetica,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.top{background:#111;color:#fff;text-align:center;padding:9px;font-size:11px;font-weight:700;letter-spacing:.11em}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1320px;margin:auto;padding:16px 24px;display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;white-space:nowrap}.logo img{display:block;width:178px;height:76px;object-fit:contain}.foot .logo img{width:205px;height:88px}@media(max-width:440px){.logo img{width:142px;height:62px}.foot .logo img{width:180px;height:76px}}
+.links{display:flex;gap:22px;margin:auto}.links a{color:inherit;text-decoration:none;font-size:13px;font-weight:700;text-transform:uppercase}
+.actions{display:flex;gap:9px;align-items:center}
+.ghost,.solid{border:1px solid #111;padding:10px 14px;background:#fff;color:#111;font-weight:700}.solid{background:#111;color:#fff}
+.lang{border:0;background:#fff;font-weight:700}
+.hero{max-width:1320px;margin:0 auto;padding:18px 24px 0}
+.hero-inner{min-height:390px;background:linear-gradient(90deg,#161616 0%,#292929 48%,#555 100%);color:white;padding:55px;display:flex;align-items:center;position:relative;overflow:hidden}
+.hero-inner:after{content:"STREET\\A WEAR";white-space:pre;position:absolute;right:5%;top:12%;font-size:clamp(70px,13vw,170px);font-weight:900;line-height:.78;letter-spacing:-.09em;color:#ffffff12;text-align:right}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--accent)}
+.hero h1{font:900 clamp(42px,6vw,76px)/.94 Arial,sans-serif;letter-spacing:-.06em;max-width:620px;margin:16px 0;text-transform:uppercase}.hero p{color:#ddd;max-width:430px}.hero .solid{background:var(--accent);color:#111;border-color:var(--accent);margin-top:12px;padding:13px 22px;text-transform:uppercase}
+.wrap{max-width:1320px;margin:0 auto;padding:45px 24px}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.section-head h2{font:900 30px Arial,sans-serif;letter-spacing:-1.2px;margin:0;text-transform:uppercase}.section-head p{color:var(--muted);margin:0}
+.toolbar{display:flex;gap:10px;margin-bottom:18px}.toolbar input{flex:1;min-width:0;padding:13px 14px;border:1px solid var(--line);background:#fff}
+.categories{display:flex;gap:9px;overflow:auto;padding:0 0 22px}.categories a{white-space:nowrap;text-decoration:none;color:#111;border:1px solid #ddd;padding:10px 16px;font-size:12px;font-weight:800;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.product{background:#fff;min-width:0}.photo{height:275px;background:linear-gradient(145deg,#e7e7e7,#bdbdbd);display:grid;place-items:center;color:#fff;font-size:38px;font-weight:900;letter-spacing:-3px;position:relative}
+.product:nth-child(2) .photo{background:linear-gradient(145deg,#d9d9d9,#888)}.product:nth-child(3) .photo{background:linear-gradient(145deg,#eee,#a5a5a5)}.product:nth-child(4) .photo{background:linear-gradient(145deg,#d2d2d2,#666)}
+.tag{position:absolute;top:10px;left:10px;background:var(--accent);color:#111;padding:5px 8px;font-size:10px;font-weight:900}
+.product h3{font-size:14px;margin:12px 0 3px;font-weight:700}.product p{color:var(--muted);font-size:12px;margin:0 0 8px}.price{font-weight:800}.product button{width:100%;margin-top:10px;padding:11px;text-transform:uppercase;font-size:11px}
+.benefits{background:#f5f5f5;border-block:1px solid var(--line)}.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.benefit{padding:10px 0}.benefit b{display:block;font-size:17px;font-weight:900;text-transform:uppercase;margin-bottom:5px}.benefit span{color:var(--muted);font-size:13px}
+footer{background:#111;color:#fff;padding:42px 24px}.foot{max-width:1320px;margin:auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.foot p{color:#aaa;font-size:13px}
+.drawer{position:fixed;inset:0;background:#0008;z-index:10;display:none;justify-content:flex-end}.drawer.open{display:flex}.panel{background:#fff;width:min(420px,100%);height:100%;padding:24px;overflow:auto}.panel-head{display:flex;justify-content:space-between;align-items:center}.cart-row{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0}.notice{font-size:12px;color:var(--muted);margin-top:14px}.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;place-items:center;padding:18px}.modal.open{display:grid}.modal-card{background:#fff;padding:26px;width:min(420px,100%)}.modal-card input{width:100%;padding:12px;border:1px solid var(--line);margin:7px 0 12px}.close{border:0;background:none;font-size:24px}
+@media(max-width:850px){.links{display:none}.grid{grid-template-columns:repeat(2,1fr)}.hero-inner{padding:35px 25px;min-height:330px}.hero-inner:after{right:-20px;top:30%}.benefit-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:7px}}
+@media(max-width:440px){.grid{gap:9px}.photo{height:180px}.nav{padding:13px}.logo{font-size:21px}.actions .ghost{padding:8px}.hero{padding:10px 12px 0}.wrap{padding:32px 12px}.hero-inner{padding:27px 19px;min-height:300px}}
+
+/* Kolorystyka marki: biel + czerwień */
+:root{--ink:#171717;--muted:#777;--line:#eadfe1;--paper:#fff;--soft:#fff5f6;--accent:#c8102e}
+.top{background:#c8102e;color:#fff}
+.hero-inner{background:linear-gradient(110deg,#b90d29 0%,#d51b39 58%,#ef5268 100%)}
+.eyebrow{color:#ffe2e6}
+.hero .solid{background:#fff;color:#c8102e;border-color:#fff}
+.ghost{border-color:#c8102e;color:#c8102e;background:#fff}
+.solid{background:#c8102e;color:#fff;border-color:#c8102e}
+.solid:hover{background:#a90d27;border-color:#a90d27}
+.categories a{border-color:#e4b7bf}
+.categories a:hover{background:#c8102e;color:#fff;border-color:#c8102e}
+.photo{background:linear-gradient(145deg,#fff0f2,#e6c6cb)}
+.product:nth-child(2) .photo{background:linear-gradient(145deg,#fff,#e6d5d8)}
+.product:nth-child(3) .photo{background:linear-gradient(145deg,#fce9ec,#d9aeb6)}
+.product:nth-child(4) .photo{background:linear-gradient(145deg,#fff,#d7c3c6)}
+.tag{background:#c8102e;color:#fff}
+.benefits{background:#fff5f6;border-color:#f0d7dc}
+footer{background:#fff;color:#171717;border-top:4px solid #c8102e}
+.foot p{color:#666}
+.close{color:#c8102e}
+
+.story{background:#fff;color:#171717;border-top:1px solid #f0d7dc}.story-wrap{max-width:1120px;margin:auto;padding:64px 24px 76px}.story-intro{max-width:760px;margin:0 auto 48px;text-align:center}.story-kicker{font-size:11px;font-weight:800;letter-spacing:.2em;color:#c8102e}.story-intro h2{font-size:clamp(30px,5vw,54px);line-height:1.04;letter-spacing:-.045em;text-transform:uppercase;margin:15px 0}.story-intro>p{color:#777;font-size:16px}.timeline{max-width:900px;margin:auto}.story-item{display:grid;grid-template-columns:110px 1fr;gap:28px;padding:0 0 42px;margin-bottom:38px;border-bottom:1px solid #eadfe1}.story-year{font-size:30px;font-weight:900;color:#c8102e;letter-spacing:-.06em}.story-copy h3{font-size:23px;line-height:1.15;margin:0 0 14px;text-transform:uppercase}.story-copy p{font-size:15px;line-height:1.8;color:#555;margin:0 0 13px}.story-sign{padding-top:12px;color:#171717!important;font-size:17px!important}.story-visual{margin:0 auto 46px;max-width:1000px}.story-visual img{display:block;width:100%;height:auto;max-height:620px;object-fit:cover;border-radius:4px;box-shadow:0 18px 50px #17171718}.story-visual figcaption{text-align:center;color:#777;font-size:12px;margin-top:10px;letter-spacing:.04em}.story-invite{max-width:760px;margin:34px auto 0;text-align:center;padding:26px 20px;background:#fff5f6;border:1px solid #f0d7dc}.story-invite h3{margin:0 0 8px;font-size:22px;text-transform:uppercase}.story-invite p{margin:0;color:#555;line-height:1.7}.story-invite strong{color:#c8102e}.story-sign strong{display:inline-block;margin-top:8px;color:#c8102e;font-size:14px}
+@media(max-width:600px){.story-wrap{padding:42px 18px}.story-item{grid-template-columns:1fr;gap:8px;padding-bottom:28px;margin-bottom:28px}.story-year{font-size:26px}.story-copy h3{font-size:20px}.story-copy p{font-size:14px}}
+
+#sortProducts{padding:12px;border:1px solid var(--line);background:#fff;min-width:150px}.filters{padding:0 0 12px}.filters .filter{background:#fff;border:1px solid #e4b7bf;padding:10px 16px;font-weight:800;white-space:nowrap}.filters .filter.active,.filters .filter:hover{background:#c8102e;color:white;border-color:#c8102e}.catalog-note{font-size:12px;color:#777;margin:-2px 0 18px}.product .photo{height:auto;aspect-ratio:3/4;background:#f4f4f4;overflow:hidden;display:block;letter-spacing:0}.product .photo img{width:100%;height:100%;object-fit:cover;display:block}.product .photo .tag{z-index:1}.product .product-meta{display:flex;justify-content:space-between;gap:8px;align-items:center}.product .category-label{font-size:10px;color:#777;text-transform:uppercase;letter-spacing:.08em}.product h3{min-height:34px}.product .price{font-size:15px}.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.product-actions button{margin-top:10px;padding:11px 6px;font-size:10px}.detail-modal{display:none;position:fixed;inset:0;background:#0009;z-index:30;place-items:center;padding:16px}.detail-modal.open{display:grid}.detail-card{background:#fff;width:min(850px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1fr 1fr;position:relative}.detail-image{background:#f5f5f5;min-height:400px}.detail-image img{width:100%;height:100%;object-fit:contain;display:block}.detail-info{padding:30px}.detail-info h2{font-size:28px;line-height:1.1;margin:8px 0}.detail-info p{color:#666}.detail-price{font-size:22px;font-weight:900;margin:18px 0}.option-label{display:block;font-size:11px;font-weight:900;text-transform:uppercase;margin:16px 0 8px}.option-row{display:flex;flex-wrap:wrap;gap:7px}.option-row button{border:1px solid #ddd;background:#fff;padding:9px 12px}.option-row button.selected{border-color:#c8102e;background:#c8102e;color:#fff}.detail-info select{width:100%;padding:11px;border:1px solid #ddd}.detail-close{position:absolute;right:10px;top:8px;z-index:2;background:#fff;border:0;font-size:28px}.detail-info .solid{width:100%;margin-top:20px;padding:14px}@media(max-width:650px){.detail-card{grid-template-columns:1fr}.detail-image{min-height:260px;max-height:320px}.detail-info{padding:22px}}
+@media(max-width:600px){.toolbar{flex-wrap:wrap}.toolbar input{flex-basis:100%}#sortProducts{flex:1}.product .photo{aspect-ratio:3/4}}
+
+/* Ulubione — serduszka w stylu marketplace */
+.fav-toggle{border:1px solid #e4b7bf;background:#fff;color:#171717;padding:10px 12px;font-weight:800;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.fav-toggle .heart{font-size:18px;color:#c8102e;line-height:1}.fav-toggle.active{background:#fff5f6;border-color:#c8102e;color:#c8102e}
+.photo .like-btn{position:absolute;right:11px;top:11px;z-index:2;width:38px;height:38px;border:0;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0002;display:grid;place-items:center;font-size:21px;color:#777;padding:0;cursor:pointer}
+.photo .like-btn.liked{color:#e11d48}.photo .like-btn:focus-visible,.fav-toggle:focus-visible{outline:3px solid #c8102e;outline-offset:2px}
+.fav-empty{grid-column:1/-1;padding:35px 20px;text-align:center;border:1px dashed #e4b7bf;color:#666}.fav-empty b{display:block;color:#171717;font-size:18px;margin-bottom:6px}
+@media(max-width:600px){.actions{gap:5px}.fav-toggle{padding:8px 9px;font-size:11px}.actions .ghost{padding:8px 9px}}
+
+/* Wersja 8: premium black & gold */
+:root{--ink:#f4f1e8;--muted:#b8b2a5;--line:#39352b;--paper:#11100e;--soft:#1a1813;--accent:#d6b45a}
+body{background:#0d0d0c;color:#f4f1e8}
+.top{background:#d6b45a;color:#111;letter-spacing:.13em}
+header{background:#10100f;border-bottom:1px solid #39352b;color:#f4f1e8}
+.links a{color:#f4f1e8}.links a:hover{color:#d6b45a}
+.ghost,.solid{border-color:#d6b45a;background:transparent;color:#d6b45a}
+.solid{background:#d6b45a;color:#111;border-color:#d6b45a}
+.solid:hover{background:#edcf7a;border-color:#edcf7a;color:#111}
+.lang{background:#10100f;color:#f4f1e8}
+.hero-inner{background:radial-gradient(circle at 82% 45%,#3b321d 0%,#1d1b15 35%,#10100f 72%);border:1px solid #4b4025}
+.hero-inner:after{color:#d6b45a12}
+.eyebrow{color:#d6b45a}
+.hero p{color:#d4d0c6}
+.hero .solid{background:#d6b45a;color:#111;border-color:#d6b45a}
+.wrap{background:#0d0d0c}
+.section-head p,.product p,.catalog-note{color:#aaa596}
+.categories a{color:#f4f1e8;border-color:#5a4a2b;background:#14130f}
+.categories a:hover{background:#d6b45a;color:#111;border-color:#d6b45a}
+.toolbar input,#sortProducts{background:#171612;color:#f4f1e8;border-color:#4b4537}
+.toolbar input::placeholder{color:#9e988b}
+.filters .filter{background:#171612;color:#f4f1e8;border-color:#5a4a2b}
+.filters .filter.active,.filters .filter:hover{background:#d6b45a;color:#111;border-color:#d6b45a}
+.product{background:#11100e;border:1px solid #29261f;padding:8px}
+.product .photo{background:#24221c}
+.product .photo img{background:#24221c}
+.product h3{color:#f4f1e8}
+.product .category-label{color:#b8a779}
+.tag{background:#d6b45a;color:#111}
+.product button{border-color:#d6b45a;color:#d6b45a;background:#11100e}
+.product button:hover{background:#d6b45a;color:#111}
+.benefits{background:#15140f;border-color:#39352b}
+.benefit b{color:#f4f1e8}.benefit span{color:#aaa596}
+.story{background:#10100e;color:#f4f1e8;border-top:1px solid #39352b}
+.story-kicker,.story-year{color:#d6b45a}
+.story-intro>p,.story-copy p{color:#b8b2a5}
+.story-item{border-color:#39352b}
+.story-invite{background:#19170f;border-color:#5a4a2b}
+.story-invite p{color:#c8c1b2}.story-invite strong,.story-sign strong{color:#d6b45a}
+.story-visual img{box-shadow:0 18px 50px #0009;border:1px solid #39352b}
+footer{background:#090909;color:#f4f1e8;border-top:2px solid #d6b45a}
+.foot p{color:#aaa596}
+.drawer .panel,.modal-card,.detail-card{background:#151410;color:#f4f1e8}
+.cart-row{border-color:#39352b}.notice{color:#aaa596}
+.modal-card input,.detail-card select{background:#0d0d0c;color:#f4f1e8;border-color:#514a39}
+.close,.detail-close{color:#d6b45a}
+@media(max-width:440px){.hero-inner{border-radius:2px}.product{padding:5px}}
+
+
+/* V10 — dopracowany katalog i karty produktów */
+:root{--ink:#f5f1e7;--muted:#aaa18f;--line:#39352b;--paper:#171612;--soft:#211e18;--accent:#d7b45a}
+body{background:#11100d;color:#f5f1e7}
+header{background:#15130f;border-color:#39352b}.nav{color:#f5f1e7}.links a{color:#f5f1e7}.ghost{background:transparent;color:#e8d39b;border-color:#78643a}.solid{background:#d7b45a;color:#17130a;border-color:#d7b45a}.solid:hover{background:#edcf7b;border-color:#edcf7b}
+.top{background:#d7b45a;color:#17130a}.hero-inner{background:linear-gradient(110deg,#100f0c 0%,#282319 58%,#514326 100%)}.eyebrow{color:#e5c779}.hero .solid{background:#d7b45a;color:#17130a;border-color:#d7b45a}
+.wrap#sklep{padding-top:56px}.section-head h2{color:#f5f1e7}.section-head p{color:#aaa18f}
+.categories a,.filters .filter{background:#171612;color:#eee5d0;border-color:#51462f}.filters .filter.active,.filters .filter:hover,.categories a:hover{background:#d7b45a;color:#17130a;border-color:#d7b45a}
+.toolbar input,#sortProducts{background:#171612;color:#f4f1e8;border-color:#51462f}.toolbar input::placeholder{color:#8f8878}
+.catalog-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 18px}.catalog-note{margin:0;color:#a69d8c}.catalog-summary #productCount{white-space:nowrap;color:#d7b45a;font-size:12px;font-weight:800;letter-spacing:.04em}
+.grid{gap:20px}.product{background:#191711;border:1px solid #393326;position:relative;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;padding:9px}.product:hover{transform:translateY(-4px);border-color:#b3934e;box-shadow:0 14px 32px #0006}.product .photo{aspect-ratio:4/5;background:#242119}.product .photo img{transition:transform .35s ease}.product:hover .photo img{transform:scale(1.035)}
+.product .tag{background:#d7b45a;color:#17130a;letter-spacing:.08em}.product .like-btn{position:absolute;right:10px;top:10px;width:36px;height:36px;border-radius:50%;border:1px solid #bca56e;background:#171612;color:#f6e8c1;font-size:20px;z-index:2}.product .like-btn.liked{background:#d7b45a;color:#17130a}.product .product-meta{padding:12px 3px 0}.product .category-label{color:#c6b991}.product h3{color:#f5f1e7;margin:8px 3px 4px;min-height:38px;line-height:1.3}.product>p{margin:0 3px 10px;color:#a9a18f;min-height:34px}.product .price{margin:0 3px;color:#e4c36e;font-size:18px}.product-actions{padding:0 3px 4px}.product-actions button{font-size:10px;letter-spacing:.04em}.product-actions .ghost{border-color:#79663e;color:#e7d29a}.product-actions .solid{background:#d7b45a;color:#17130a}
+.benefits{background:#191711;border-color:#393326}.benefit b{color:#e5c779}.benefit span{color:#aaa18f}.story{background:#11100d;color:#f5f1e7;border-color:#393326}.story-intro h2,.story-copy h3{color:#f5f1e7}.story-intro>p,.story-copy p{color:#b4ad9e}.story-kicker,.story-year,.story-sign strong{color:#d7b45a}.story-item{border-color:#393326}.story-invite{background:#1b1811;border-color:#67552f}.story-invite h3{color:#f5f1e7}.story-invite p{color:#b4ad9e}.story-invite strong{color:#e2c16d}
+footer{background:#0b0a08;color:#f5f1e7;border-color:#d7b45a}.foot p{color:#aaa18f}.panel,.modal-card,.detail-card{background:#191711;color:#f5f1e7;border:1px solid #51462f}.panel input,.modal-card input,.detail-info select{background:#11100d;color:#f5f1e7;border-color:#51462f}.cart-row{border-color:#393326}.detail-image{background:#211e18}.detail-info p,.notice{color:#aaa18f}.option-row button{background:#171612;color:#eee5d0;border-color:#51462f}.option-row button.selected{background:#d7b45a;color:#17130a;border-color:#d7b45a}.detail-close,.close{background:#191711;color:#e5c779}
+@media(max-width:600px){.catalog-summary{align-items:flex-start;flex-direction:column;gap:5px}.grid{gap:10px}.product{padding:6px}.product .product-meta{padding-top:9px}.product h3{font-size:13px;min-height:34px}.product>p{font-size:11px;min-height:44px}.product .price{font-size:16px}.product-actions{grid-template-columns:1fr}.product-actions button{margin-top:7px;padding:10px}.product .photo .tag{font-size:9px;padding:4px 6px}}
+@media(prefers-reduced-motion:reduce){.product,.product .photo img{transition:none}}
+
+</style>
+<style>
+.account-extra{border-top:1px solid #ddd;margin-top:18px;padding-top:12px}.account-extra h3{margin:14px 0 8px}.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.profile-grid label{font-size:13px}.profile-grid input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px;border:1px solid #ccc;border-radius:8px}.account-extra>.solid{margin-top:10px}.admin-card{max-width:760px!important}.admin-row{display:grid;grid-template-columns:1fr 90px 90px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #ddd}.admin-row input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #ccc;border-radius:6px}.admin-row small{display:block;color:#777}.order-demo{padding:10px;border:1px solid #ddd;border-radius:8px;margin:8px 0}@media(max-width:520px){.profile-grid{grid-template-columns:1fr}.admin-row{grid-template-columns:1fr 70px 70px}}
+
+/* V9: dopracowany baner i prezentacja marki */
+.hero{padding-top:16px}.hero-inner{min-height:510px;isolation:isolate;border-radius:16px;background:#111 url('historia-2001.png') center right/cover no-repeat!important;box-shadow:0 24px 70px #0006;}
+.hero-inner:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.98) 0%,rgba(8,8,8,.94) 36%,rgba(8,8,8,.58) 64%,rgba(8,8,8,.2) 100%);z-index:-1}
+.hero-inner:after{display:none}.hero-inner>div{max-width:620px;position:relative;z-index:1}.hero h1{font-size:clamp(39px,5.3vw,75px);line-height:1.04;letter-spacing:-.05em;text-transform:none}.hero h1 em{font-style:normal;color:#e5c16e}.hero p{font-size:16px;line-height:1.75;color:#f0e9d8;max-width:450px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.hero-button,.hero-secondary{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:15px 20px;font-weight:800;font-size:12px;letter-spacing:.08em;border-radius:6px}.hero-button{background:#d6b45a;color:#16120a}.hero-secondary{color:white;border:1px solid #bba66b;background:#14141499}
+.brand-ribbon{display:flex;gap:25px;align-items:center;justify-content:center;flex-wrap:wrap;background:#191714;color:#e5c16e;margin:20px auto 0;padding:16px 12px;font-weight:800;font-size:11px;letter-spacing:.16em}.story-disclaimer{max-width:1100px;margin:0 auto;padding:16px 24px;color:#d9c79d;font-size:12px;background:#211d15;border-left:3px solid #d6b45a}
+@media(max-width:650px){.hero-inner{min-height:540px;padding:35px 24px;align-items:flex-end;background-position:60% top!important}.hero-inner:before{background:linear-gradient(0deg,#080808 0%,rgba(8,8,8,.94) 38%,rgba(8,8,8,.22) 100%)}.hero h1{font-size:42px}.hero p{font-size:14px}.hero-cta{gap:9px}.hero-button,.hero-secondary{font-size:11px;padding:13px 12px}.brand-ribbon{gap:10px;font-size:9px}.nav{gap:8px}.actions{gap:5px}}
+</style>
+<style>
+#introSplash{position:fixed;inset:0;z-index:9999;background:#080808;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}
+#introSplash img{width:100%;height:100%;object-fit:contain;display:block}
+#introSplash .intro-enter{position:absolute;left:50%;bottom:clamp(16px,4vh,42px);transform:translateX(-50%);border:1px solid #f4c65e;background:linear-gradient(180deg,#ffe49a,#d79a25);color:#17110a;font-weight:900;letter-spacing:.04em;text-transform:uppercase;padding:15px 28px;border-radius:999px;box-shadow:0 8px 30px #0009;white-space:nowrap}
+#introSplash .intro-skip{position:absolute;right:18px;top:18px;border:1px solid #ffffff99;background:#111b;color:#fff;border-radius:999px;padding:10px 15px;font-weight:700}
+body.intro-open{overflow:hidden}
+@media(max-width:600px){#introSplash img{object-fit:cover}#introSplash .intro-enter{bottom:22px;padding:13px 22px;font-size:13px}}
+</style>
+
+<style>
+/* V11 — profesjonalne karty produktów */
+#products{align-items:stretch}
+.product{border:1px solid #e8e4dc;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 3px 14px #1717170a;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;display:flex;flex-direction:column}
+.product:hover{transform:translateY(-5px);box-shadow:0 14px 34px #17171718;border-color:#d6b66a}
+.product .photo{height:auto;aspect-ratio:4/4.7;overflow:hidden;background:#f4f1eb;position:relative}
+.product .photo img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease}
+.product:hover .photo img{transform:scale(1.045)}
+.product .tag{z-index:2;top:12px;left:12px;border-radius:3px;padding:7px 10px;letter-spacing:.06em;text-transform:uppercase;background:#d7ad52;color:#17110a}
+.product .like-btn{z-index:3;position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:50%;border:1px solid #ddd;background:#ffffffed;color:#171717;font-size:21px;box-shadow:0 2px 8px #0001}
+.product .like-btn.liked{color:#c8102e;border-color:#c8102e}
+.product .product-meta{display:flex;justify-content:space-between;gap:8px;padding:13px 15px 0}
+.product .category-label{font-size:10px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8b6a2a}
+.product h3{padding:0 15px;margin:9px 0 4px;font-size:15px;line-height:1.35;min-height:40px}
+.product>p{padding:0 15px;margin:0 0 12px;line-height:1.5;min-height:36px}
+.product .price{padding:0 15px;font-size:19px;font-weight:900;color:#171717;margin-top:auto}
+.product .product-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:13px 15px 15px}
+.product .product-actions button{margin:0;min-height:42px;border-radius:5px;font-size:10px;letter-spacing:.04em;font-weight:900}
+.product .product-actions .ghost{border-color:#171717}
+.product .product-actions .solid{background:#171717;border-color:#171717;color:#e8c36c}
+#detailModal .modal-card{width:min(900px,96vw);max-height:92vh;overflow:auto;border-radius:12px;padding:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;position:relative}
+#detailImage{width:100%;height:100%;max-height:540px;object-fit:contain;background:#f4f1eb;border-radius:8px}
+#detailModal .detail-copy{min-width:0}
+#detailModal #detailName{font-size:clamp(23px,3vw,34px);line-height:1.1;margin:10px 0}
+#detailModal #detailPrice{font-size:26px;font-weight:900;color:#8b6a2a;margin:15px 0}
+#detailModal #detailDesc{color:#666;line-height:1.65}
+#detailColors button{border:1px solid #ccc;background:white;padding:9px 12px;margin:4px;border-radius:4px}
+#detailColors button.selected{border:2px solid #b58b3b;background:#fbf6eb}
+#detailSize{width:100%;padding:12px;border:1px solid #ccc;background:white;border-radius:4px;margin:8px 0 14px}
+#detailAdd{width:100%;padding:15px;border-radius:4px;background:#171717;color:#edc76e;border-color:#171717;font-weight:900;text-transform:uppercase}
+@media(max-width:700px){.grid{gap:10px}.product{border-radius:8px}.product .photo{aspect-ratio:4/4.9}.product .product-meta{padding:10px 9px 0}.product h3{padding:0 9px;font-size:13px;min-height:35px}.product>p{padding:0 9px;font-size:11px;min-height:32px}.product .price{padding:0 9px;font-size:17px}.product .product-actions{padding:10px 9px;grid-template-columns:1fr;gap:6px}.product .product-actions button{min-height:38px}#detailModal .modal-card{grid-template-columns:1fr;padding:16px;gap:14px}#detailImage{max-height:300px}}
+</style>
+
+<style>
+.order-card{width:min(560px,96vw)!important;max-height:92vh;overflow:auto;border-radius:12px}
+.order-card label{display:block;font-weight:700;font-size:12px;margin:10px 0 4px}
+.order-card input,.order-card select,.order-card textarea{width:100%;padding:11px;border:1px solid #d8d2c8;border-radius:5px;background:#fff}
+.order-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.order-summary{background:#f8f5ee;border:1px solid #e6d9bd;border-radius:7px;padding:12px;margin:14px 0;font-size:13px}
+.order-summary b{color:#8b6a2a}
+@media(max-width:500px){.order-two{grid-template-columns:1fr 1fr}}
+</style>
+
+<style>
+/* V13 — panel klienta */
+#loginModal .modal-card{width:min(620px,96vw);max-height:92vh;overflow:auto;border-radius:14px;padding:24px}
+#loginModal .panel-head h2{font-size:25px;font-weight:900;letter-spacing:-.04em}
+#accountStatus{padding:12px 14px;border:1px solid #e8d8b7;background:#fbf6eb;border-radius:8px;color:#5e4926}
+#loginModal> .modal-card>label{display:block;font-size:12px;font-weight:800;margin:10px 0 4px}
+#loginModal> .modal-card>input{width:100%;padding:12px;border:1px solid #d8d2c8;border-radius:6px;margin:3px 0 9px}
+#loginModal .account-extra{margin-top:22px;border-top:1px solid #e8e1d5;padding-top:18px}
+#loginModal .account-extra h3{font-size:16px;text-transform:uppercase;letter-spacing:.06em;margin:18px 0 12px}
+#loginModal .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#loginModal .profile-grid label{font-size:12px;font-weight:800;display:block}
+#loginModal .profile-grid input{display:block;width:100%;padding:11px;margin-top:5px;border:1px solid #d8d2c8;border-radius:6px}
+#saveProfile{margin-top:14px;padding:12px 18px}
+.order-demo{background:#fbf8f2;border:1px solid #e9dfcc;border-left:4px solid #c49a4b;border-radius:7px;padding:13px;margin:9px 0;color:#333;line-height:1.6}
+.account-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+#authMessage,#profileMessage{line-height:1.55}
+@media(max-width:520px){#loginModal .modal-card{padding:17px}#loginModal .profile-grid{grid-template-columns:1fr}.account-actions{grid-template-columns:1fr}}
+</style>
+
+<style>
+.admin-card{width:min(900px,96vw)!important;max-height:92vh;overflow:auto;border-radius:14px}
+.admin-card h3{margin:22px 0 10px;font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.admin-stat{padding:14px;border:1px solid #e8dfd0;background:#fbf8f2;border-radius:8px}
+.admin-stat b{display:block;font-size:23px;color:#8b6a2a}.admin-stat span{font-size:11px;color:#666;text-transform:uppercase;font-weight:800;letter-spacing:.05em}
+.admin-row{display:grid;grid-template-columns:minmax(0,1fr) 120px 110px;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #eee}
+.admin-row small{display:block;color:#777;font-size:11px}.admin-row input{width:100%;padding:9px;border:1px solid #ddd;border-radius:5px}
+.admin-order{border:1px solid #e8e1d5;border-radius:7px;padding:12px;margin:8px 0;font-size:12px;line-height:1.55}
+.admin-order b{color:#8b6a2a}.admin-order .muted{color:#777}
+#exportOrders{margin-top:12px}
+@media(max-width:600px){.admin-card{padding:15px!important}.admin-stats{grid-template-columns:1fr 1fr}.admin-row{grid-template-columns:1fr 82px 82px;gap:7px}.admin-row input{padding:7px}}
+</style>
+
+<style>
+.signup-bonus{margin:14px 0;padding:14px 16px;border:1px solid #d5b46a;background:linear-gradient(110deg,#171717,#34302a);color:#fff;border-radius:8px}
+.signup-bonus b{color:#f0cb78;font-size:19px;display:block}.signup-bonus span{font-size:12px;color:#eee}
+.monetization{padding-top:20px;padding-bottom:50px}
+.ad-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ad-slot{border:1px dashed #c9ad70;background:linear-gradient(145deg,#fbf8f1,#fff);padding:22px;border-radius:9px;min-height:180px}
+.ad-label{font-size:10px;font-weight:900;letter-spacing:.1em;color:#8b6a2a}
+.ad-slot h3{margin:12px 0 7px;font-size:18px}.ad-slot p{font-size:13px;color:#666;line-height:1.55}
+.ad-slot a{color:#7b5b20;font-weight:800;font-size:12px}
+@media(max-width:700px){.ad-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="intro-open">
+<div id="introSplash" role="dialog" aria-label="Witamy w Naj£€uszki.com"><img src="intro-naj-euszki.png" alt="Naj£€uszki.com — nasza historia"><button class="intro-enter" id="introEnter" type="button">Wejdź do sklepu →</button><button class="intro-skip" id="introSkip" type="button">Pomiń</button></div>
+
+<div class="top" data-i18n="top">NAJ£€USZKI.COM · STREETWEAR · KOLEKCJA DEMONSTRACYJNA</div>
+<header><nav class="nav"><div class="logo"><img src="logo-naj-euszki.jpg" alt="Naj£€uszki.com"></div>
+<div class="links"><a href="#sklep" data-i18n="shop">Sklep</a><a href="#about" data-i18n="about">O nas</a><a href="#historia">Historia</a><a href="#contact" data-i18n="contact">Kontakt</a></div>
+<div class="actions"><select class="lang" id="language" aria-label="Language"><option value="pl">PL</option><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option></select><button class="fav-toggle" id="favoritesBtn" type="button" aria-pressed="false" title="Pokaż ulubione"><span class="heart" aria-hidden="true">♡</span><span>Ulubione (<span id="favCount">0</span>)</span></button><button class="ghost" id="loginBtn" data-i18n="login">Konto</button><button class="solid" id="cartBtn">Koszyk (<span id="count">0</span>)</button></div></nav></header>
+<main><section class="hero"><div class="hero-inner"><div><div class="eyebrow">NAJ£€USZKI.COM · STREETWEAR</div><h1>Ciuszki, które<br><em>robią wrażenie.</em></h1><p>Odkryj styl inspirowany klasyką streetwearu, vintage i estetyką Y2K. Poznaj naszą demonstracyjną kolekcję.</p><div class="hero-cta"><a class="hero-button" href="#sklep">ZOBACZ KOLEKCJĘ ↗</a><a class="hero-secondary" href="#historia">POZNAJ HISTORIĘ</a></div></div></div></section>
+<div class="brand-ribbon" aria-label="Kategorie stylu"><span>VINTAGE</span><span>✦</span><span>STREETWEAR</span><span>✦</span><span>Y2K</span><span>✦</span><span>URBAN STYLE</span></div>
+<section class="wrap" id="sklep"><div class="section-head"><div><h2 data-i18n="featured">POLECANE PRODUKTY</h2><p data-i18n="curated">Sprawdź, co teraz nosimy</p></div></div><div class="categories"><a href="#sklep">Koszulki</a><a href="#sklep">Bluzy</a><a href="#sklep">Spodnie</a><a href="#sklep">Kurtki</a><a href="#sklep">Komplety</a><a href="#sklep">Akcesoria</a></div><div class="toolbar"><input id="search" placeholder="Szukaj produktów..." data-placeholder="search"><button class="ghost" id="clearSearch" data-i18n="clear">Wyczyść</button><select id="sortProducts" aria-label="Sortuj produkty"><option value="featured">Polecane</option><option value="price-asc">Cena: rosnąco</option><option value="price-desc">Cena: malejąco</option></select></div><div class="categories filters"><button class="filter active" data-category="Wszystkie">Wszystkie</button><button class="filter" data-category="Kurtki">Kurtki</button><button class="filter" data-category="Bluzy">Bluzy</button><button class="filter" data-category="Obuwie">Obuwie</button><button class="filter" data-category="Koszulki">Koszulki</button></div><div class="catalog-summary"><p class="catalog-note">Kolekcja demonstracyjna — ceny i dostępność wymagają potwierdzenia przed sprzedażą.</p><span id="productCount" aria-live="polite">8 produktów</span></div><div class="grid" id="products"></div></section>
+<section class="benefits" id="about"><div class="wrap"><div class="benefit-grid"><div class="benefit"><b data-i18n="quality">Jakość ma znaczenie</b><span data-i18n="qualitySub">Wyselekcjonowane produkty i przejrzyste informacje.</span></div><div class="benefit"><b data-i18n="delivery">Wygodne zakupy</b><span data-i18n="deliverySub">Prosty proces zamówienia na każdym urządzeniu.</span></div><div class="benefit"><b data-i18n="support">Jesteśmy do dyspozycji</b><span data-i18n="supportSub">Skontaktuj się z nami — chętnie pomożemy.</span></div></div></div></section>
+<section class="story" id="historia"><p class="story-disclaimer">Historia poniżej jest koncepcją narracji marki i wymaga potwierdzenia faktów przed publikacją jako rzeczywista historia firmy.</p>
+  <div class="story-wrap">
+    <div class="story-intro"><span class="story-kicker">NAJ£€USZKI.COM · OD 2001 ROKU</span><h2>Od kilku aukcji internetowych do marki obecnej w całej Europie</h2><p>Historia Naj£€uszki.com</p></div>
+    <figure class="story-visual"><img src="historia-2001.png" alt="Ilustracja początków Naj£€uszki.com — praca przy komputerze i pierwsze ubrania w 2001 roku"><figcaption>Tak wyobrażamy sobie początki internetowej przygody Naj£€uszki.com.</figcaption></figure>
+    <div class="timeline">
+      <article class="story-item"><div class="story-year">2001</div><div class="story-copy"><h3>Wszystko zaczęło się od jednego pokoju.</h3><p>Na początku był stary komputer, kilka kartonów z ubraniami i pomysł na dodatkowy zarobek. W czasach, gdy handel internetowy w Polsce dopiero zdobywał zaufanie klientów, Oska postanowił wykorzystać szansę, jaką dawał rozwijający się internet.</p><p>Pierwsze produkty sprzedawał przez Allegro oraz eBay. Zdjęcia wykonywał sam, zamówienia notował w zeszycie, a każdą paczkę własnoręcznie pakował i zanosił na pocztę. Pokój szybko przestał przypominać zwykłe mieszkanie, zamieniając się w magazyn pełen kartonów i markowej odzieży. Charakterystyczny dźwięk modemu telefonicznego stał się codziennym tłem pracy, która często trwała do późnych godzin wieczornych.</p><p>Z każdym miesiącem przybywało klientów. Coraz więcej osób wracało po kolejne zakupy i polecało sprzedawcę znajomym. To właśnie wtedy narodziła się nazwa Naj£€uszki.com — nawiązanie do najlepszych „łaszków” oraz ambicji sprzedaży nie tylko w Polsce, ale także za granicą.</p></div></article>
+      <article class="story-item"><div class="story-year">2007</div><div class="story-copy"><h3>Pierwszy magazyn i własny sklep</h3><p>Po kilku latach działalności kartony nie mieściły się już w pokoju. Rosnąca liczba zamówień sprawiła, że Oska wynajął pierwszy magazyn i uruchomił własny sklep internetowy pod adresem Naj£€uszki.com.</p><p>Początkowo większość sprzedaży nadal pochodziła z platform aukcyjnych, jednak firma konsekwentnie rozwijała własną markę. Dzięki temu mogła budować bezpośrednie relacje z klientami i stopniowo uniezależniać się od zewnętrznych serwisów.</p><p>Nowy magazyn pozwolił zwiększyć dostępność produktów, usprawnić wysyłkę zamówień i przygotować firmę do dalszego rozwoju. To właśnie wtedy Naj£€uszki.com zaczęło przechodzić drogę od działalności prowadzonej przez jedną osobę do prawdziwego przedsiębiorstwa.</p></div></article>
+      <article class="story-item"><div class="story-year">2014</div><div class="story-copy"><h3>Rozwój razem z klientami</h3><p>Gdy zakupy coraz częściej przenosiły się na smartfony, zmieniały się również oczekiwania klientów. Liczyły się nie tylko atrakcyjne produkty, ale również wygoda zakupów, szybkie płatności i sprawna dostawa.</p><p>Naj£€uszki.com systematycznie rozwijało sklep internetowy, wdrażało nowe rozwiązania logistyczne i dostosowywało ofertę do zmieniających się trendów. Zamiast konkurować z największymi graczami wielkością budżetów reklamowych, marka postawiła na autentyczność, znajomość swojej społeczności i starannie wybraną ofertę.</p><p>Dzięki temu wokół sklepu zaczęło tworzyć się grono lojalnych klientów, którzy wracali nie tylko po ubrania, ale również po styl i klimat, z którym mogli się utożsamiać.</p></div></article>
+      <article class="story-item"><div class="story-year">2020</div><div class="story-copy"><h3>Nowe wyzwania, nowe możliwości</h3><p>Pandemia zmieniła sposób, w jaki ludzie kupowali i funkcjonowali na co dzień. Dla branży e-commerce był to okres pełen wyzwań, ale również czas przyspieszonego rozwoju.</p><p>Naj£€uszki.com inwestowało w usprawnienie obsługi zamówień, rozwój logistyki i jeszcze lepsze doświadczenia zakupowe. Firma skupiła się na tym, aby niezależnie od sytuacji klienci mogli liczyć na sprawną obsługę i bezpieczne zakupy online.</p><p>Doświadczenie zdobywane przez lata pozwoliło szybko dostosować się do nowych realiów i wykorzystać możliwości, jakie przyniosły zmiany na rynku.</p></div></article>
+      <article class="story-item"><div class="story-year">2026</div><div class="story-copy"><h3>Ta sama pasja, większe możliwości</h3><p>Dziś Naj£€uszki.com obsługuje klientów nie tylko w Polsce, ale również w wielu krajach Europy. Za marką stoi nowoczesne zaplecze logistyczne, rozwinięty sklep internetowy oraz zespół ludzi, którzy każdego dnia pracują nad dalszym rozwojem firmy.</p><p>Choć wiele się zmieniło od czasów pierwszych aukcji internetowych, fundamenty pozostały takie same: przedsiębiorczość, konsekwencja i dbałość o klienta.</p><p>W siedzibie firmy do dziś można znaleźć pamiątki przypominające początki działalności. To symbol drogi, która rozpoczęła się ponad dwadzieścia lat temu w niewielkim pokoju pełnym kartonów z ubraniami.</p><p>Bo zanim powstała marka obecna w całej Europie, był tylko jeden pokój, stary komputer i człowiek, który uwierzył, że internet może otworzyć drzwi do czegoś większego.</p><p class="story-sign">Naj£€uszki.com<br><strong>Od 2001 roku. Z pasji do mody. Z myślą o kolejnych pokoleniach klientów.</strong></p></div></article>
+    </div>
+    <div class="story-invite"><h3>Dołącz do naszej historii</h3><p>Odkrywaj kolekcję Naj£€uszki.com, poznawaj nowe propozycje i twórz swój styl razem z nami. <strong>Twoja historia zaczyna się tutaj.</strong></p></div>
+  </div>
+</section></main>
+
+<section class="wrap monetization" id="partnerzy">
+ <div class="section-head"><div><h2>PARTNERZY I POLECANE</h2><p>Miejsce na współprace, polecenia i reklamy partnerów</p></div></div>
+ <div class="ad-grid">
+  <article class="ad-slot"><span class="ad-label">MIEJSCE REKLAMOWE</span><h3>Twoja marka tutaj</h3><p>Promuj produkty lub usługi pasujące do świata streetwear. Warunki i cena do indywidualnego uzgodnienia.</p><a href="#contact">Zapytaj o współpracę</a></article>
+  <article class="ad-slot"><span class="ad-label">PARTNER / AFILIACJA</span><h3>Polecane produkty</h3><p>Wybrane produkty partnerów. Po kliknięciu w oznaczony link partnerski możemy otrzymać prowizję, bez dodatkowego kosztu dla kupującego.</p><a href="https://www.admitad.com/pl/" target="_blank" rel="noopener noreferrer">Sieć partnerska Admitad ↗</a></article>
+  <article class="ad-slot"><span class="ad-label">SPONSOROWANA KOLEKCJA</span><h3>Wyróżniona oferta</h3><p>Przestrzeń na płatne wyróżnienie kolekcji lub marki. Każda płatna publikacja będzie wyraźnie oznaczona jako reklama.</p><a href="https://www.awin.com/pl" target="_blank" rel="noopener noreferrer">Sieć partnerska Awin ↗</a></article>
+ </div>
+ <p class="notice"><strong>Informacja:</strong> linki prowadzą do sieci afiliacyjnych, nie są jeszcze indywidualnymi linkami śledzącymi. Prowizje zaczną być naliczane dopiero po rejestracji, akceptacji strony do konkretnego programu i wstawieniu wygenerowanych linków. Reklamy sponsorowane wymagają umowy z reklamodawcą. Materiały reklamowe i afiliacyjne będą odpowiednio oznaczane.</p>
+</section>
+
+<footer id="contact"><div class="foot"><div><div class="logo"><img src="logo-naj-euszki.jpg" alt="Naj£€uszki.com"></div><p data-i18n="footer">Sklep internetowy — piękne zakupy zaczynają się tutaj.</p></div><div><b data-i18n="help">Potrzebujesz pomocy?</b><p>Adres kontaktowy zostanie podany przed uruchomieniem sklepu.</p></div><div><b>© 2026 Naj£€uszki.com</b><p>Regulamin · Polityka prywatności · Dostawa i zwroty</p><button class="ghost" id="adminOpen" type="button">Panel administratora (demo)</button></div></div></footer>
+<div class="drawer" id="drawer"><div class="panel"><div class="panel-head"><h2 data-i18n="yourCart">Twój koszyk</h2><button class="close" id="closeCart">×</button></div><div id="cartItems"></div><h3 id="total">Razem: 0,00 zł</h3><button class="solid" style="width:100%" id="checkout" data-i18n="checkout">Przejdź do zamówienia</button><p class="notice" data-i18n="checkoutNote">To wersja demonstracyjna. Płatności i składanie zamówień wymagają podłączenia operatora płatności i systemu sklepowego.</p></div></div>
+
+<div class="modal" id="orderModal"><div class="modal-card order-card">
+ <div class="panel-head"><h2>Złóż zamówienie</h2><button class="close" id="closeOrder" type="button">×</button></div>
+ <p class="notice">Uzupełnij dane do przykładowego zamówienia. To nadal wersja demonstracyjna.</p>
+ <form id="orderForm">
+  <label for="orderName">Imię i nazwisko</label><input id="orderName" required autocomplete="name" placeholder="Jan Kowalski">
+  <label for="orderEmail">Adres e-mail</label><input id="orderEmail" type="email" required autocomplete="email" placeholder="adres@email.com">
+  <label for="orderPhone">Telefon</label><input id="orderPhone" type="tel" required autocomplete="tel" placeholder="+48 000 000 000">
+  <label for="orderStreet">Ulica i numer</label><input id="orderStreet" required autocomplete="street-address" placeholder="Ulica 1/2">
+  <div class="order-two"><div><label for="orderZip">Kod pocztowy</label><input id="orderZip" required autocomplete="postal-code" placeholder="00-000"></div><div><label for="orderCity">Miasto</label><input id="orderCity" required autocomplete="address-level2" placeholder="Miasto"></div></div>
+  <label for="orderDelivery">Sposób dostawy</label><select id="orderDelivery"><option>Kurier</option><option>Paczkomat – do skonfigurowania</option></select>
+  <label for="orderNotes">Uwagi do zamówienia (opcjonalnie)</label><textarea id="orderNotes" rows="2" placeholder="Dodatkowe informacje"></textarea>
+  <div id="orderSummary" class="order-summary"></div>
+  <button class="solid" type="submit" style="width:100%">Zapisz zamówienie demonstracyjne</button>
+ </form><p id="orderMessage" class="notice"></p>
+</div></div>
+
+<div class="detail-modal" id="detailModal"><div class="detail-card"><button class="detail-close" id="closeDetail" aria-label="Zamknij">×</button><div class="detail-image"><img id="detailImage" src="" alt=""></div><div class="detail-info"><span class="category-label" id="detailCategory"></span><h2 id="detailName"></h2><p id="detailDesc"></p><div class="detail-price" id="detailPrice"></div><label class="option-label" for="detailSize">Wybierz rozmiar</label><select id="detailSize"></select><span class="option-label">Kolor</span><div class="option-row" id="detailColors"></div><p class="notice">Warianty mają charakter demonstracyjny. Dostępność i stan magazynowy wymagają uzupełnienia.</p><button class="solid" id="detailAdd">Dodaj wybrany wariant do koszyka</button></div></div></div>
+<div class="modal" id="loginModal"><div class="modal-card"><div class="panel-head"><h2>Twoje konto</h2><button class="close" id="closeLogin">×</button></div><p id="accountStatus" class="notice">Zaloguj się lub utwórz konto. Ulubione będą synchronizowane między urządzeniami po podłączeniu bazy danych.</p><div class="signup-bonus"><b>−25% na pierwsze zakupy!</b><span>Bonus dla nowych klientów po rejestracji. Kod: WITAJ25 · jednorazowo na pierwsze zamówienie.</span></div><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" placeholder="adres@email.com"><label for="accountPassword">Hasło</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="Minimum 8 znaków"><button class="solid" id="signInBtn" style="width:100%;margin:8px 0">Zaloguj się</button><button class="ghost" id="signUpBtn" style="width:100%">Utwórz konto</button><button class="ghost" id="signOutBtn" style="width:100%;display:none;margin-top:8px">Wyloguj</button><p class="notice" id="authMessage">Logowanie i rejestracja wymagają podłączenia Supabase. Profil i historia zamówień w tej wersji są przechowywane lokalnie na tym urządzeniu.</p>
+<div class="account-extra"><h3>Mój profil</h3><div class="profile-grid"><label>Imię i nazwisko<input id="profileName" autocomplete="name" placeholder="Jan Kowalski"></label><label>Telefon<input id="profilePhone" autocomplete="tel" placeholder="+48 000 000 000"></label><label>Ulica i numer<input id="profileStreet" autocomplete="street-address" placeholder="Ulica i numer"></label><label>Kod pocztowy<input id="profileZip" autocomplete="postal-code" placeholder="00-000"></label><label>Miasto<input id="profileCity" autocomplete="address-level2" placeholder="Miasto"></label></div><button class="solid" id="saveProfile" type="button">Zapisz dane profilu</button><p class="notice" id="profileMessage"></p><h3>Moje zamówienia</h3><div id="orderHistory" class="notice">Nie masz jeszcze zamówień demonstracyjnych.</div></div>
+</div></div>
+<div class="modal" id="adminModal"><div class="modal-card admin-card"><div class="panel-head"><h2>Panel administratora</h2><button class="close" id="closeAdmin">×</button></div><p class="notice">Tryb demonstracyjny — dane zapisują się tylko w tej przeglądarce. Panel nie jest zabezpieczony i nie obsługuje prawdziwych płatności ani zamówień.</p><div class="admin-stats" id="adminStats"></div><h3>Produkty i stany magazynowe</h3><div id="adminProducts"></div><h3>Ostatnie zamówienia demo</h3><div id="adminOrders"></div><button class="ghost" id="exportOrders" type="button">Eksportuj zamówienia CSV</button><p class="notice" id="adminExportMessage"></p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const items=[
-{id:1,n:'Bluza Nike Air Sherpa',d:'Puszysta faktura • vintage',p:159,c:'Bluzy',m:'NIKE AIR',t:'VINTAGE'},
-{id:2,n:'Kurtka Jordan utility',d:'Miejski fason z kieszeniami',p:129,c:'Kurtki',m:'JORDAN',t:'UTILITY'},
-{id:3,n:'Kurtka Philipp Plein sport',d:'Sportowy charakter i detal',p:229,c:'Kurtki',m:'PLEIN',t:'SPORT'},
-{id:4,n:'Bluza AAPE graphic',d:'Wyrazista grafika',p:149,c:'Bluzy',m:'AAPE',t:'GRAPHIC'},
-{id:5,n:'Sneakersy Nike retro',d:'Akcent w stylu Y2K',p:219,c:'Obuwie',m:'NIKE',t:'Y2K'},
-{id:6,n:'Kurtka Nike Shox',d:'Sportowy streetwear',p:249,c:'Kurtki',m:'SHOX',t:'SPORT'},
-{id:7,n:'Bluza Homeboy stripe',d:'Szerokie pasy • street',p:99,c:'Bluzy',m:'HOMEBOY',t:'STREET'},
-{id:8,n:'Kurtka Nike track vintage',d:'Klasyczny sportowy look',p:189,c:'Kurtki',m:'NIKE',t:'VINTAGE'}];
-let cart=[];
-function renderProducts(list=items){document.getElementById('products').innerHTML=list.map(x=>'<article class="product"><div class="visual" data-mark="'+x.m+'"><span class="tag">'+x.t+'</span></div><div class="pinfo"><h3>'+x.n+'</h3><p>'+x.d+'</p><div class="price">'+x.p.toFixed(2).replace('.',',')+' zł</div><button onclick="add('+x.id+')">DODAJ DO KOSZYKA</button></div></article>').join('')}
-function filter(cat,el){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));el.classList.add('active');renderProducts(cat==='Wszystko'?items:items.filter(x=>x.c===cat))}
-function add(id){cart.push(items.find(x=>x.id===id));updateCart();openCart()}
-function updateCart(){document.getElementById('count').textContent=cart.length;let el=document.getElementById('cart');if(!cart.length){el.innerHTML='<div class="empty">Twój koszyk jest pusty.</div>';return}let total=cart.reduce((s,x)=>s+x.p,0);el.innerHTML=cart.map((x,i)=>'<div class="cartline"><div><b>'+x.n+'</b><br><span class="note">'+x.p.toFixed(2)+' zł</span></div><button onclick="removeItem('+i+')">Usuń</button></div>').join('')+'<h3>Razem: '+total.toFixed(2)+' zł</h3>'}
-function removeItem(i){cart.splice(i,1);updateCart()}function openCart(){document.getElementById('drawer').classList.add('open')}function closeCart(){document.getElementById('drawer').classList.remove('open')}
-renderProducts();updateCart();
+const products=[
+ {id:1,name:{pl:"Bluza Nike Air Sherpa",en:"Nike Air Sherpa fleece",de:"Nike Air Sherpa Fleece",fr:"Polaire Nike Air Sherpa",es:"Forro polar Nike Air Sherpa"},desc:{pl:"Czarna, puszysta faktura · inspiracja vintage",en:"Black fleece texture · vintage-inspired",de:"Schwarzer Fleece · Vintage-inspiriert",fr:"Polaire noire · inspiration vintage",es:"Tejido polar negro · inspiración vintage"},price:159.00,art:"NIKE AIR",category:"Bluzy",image:"prod-nike-air-fleece.jpg",tag:"VINTAGE"},
+ {id:2,name:{pl:"Kurtka Jordan utility",en:"Jordan utility jacket",de:"Jordan Utility-Jacke",fr:"Veste utilitaire Jordan",es:"Chaqueta utilitaria Jordan"},desc:{pl:"Jasna kurtka z kieszeniami cargo",en:"Light jacket with cargo pockets",de:"Helle Jacke mit Cargotaschen",fr:"Veste claire à poches cargo",es:"Chaqueta clara con bolsillos cargo"},price:129.00,art:"JORDAN",category:"Kurtki",image:"prod-jordan-overshirt.jpg",tag:"UTILITY"},
+ {id:3,name:{pl:"Kurtka Philipp Plein sport",en:"Philipp Plein sport jacket",de:"Philipp Plein Sportjacke",fr:"Veste sport Philipp Plein",es:"Chaqueta deportiva Philipp Plein"},desc:{pl:"Granatowa kurtka z kontrastowym lampasem",en:"Navy jacket with contrast side stripe",de:"Marineblaue Jacke mit Kontraststreifen",fr:"Veste bleu marine à bande contrastée",es:"Chaqueta azul marino con banda"},price:229.00,art:"PLEIN",category:"Kurtki",image:"prod-philipp-plein-jacket.jpg",tag:"SPORT"},
+ {id:4,name:{pl:"Bluza AAPE graphic",en:"AAPE graphic sweatshirt",de:"AAPE Graphic-Sweatshirt",fr:"Sweat AAPE graphique",es:"Sudadera gráfica AAPE"},desc:{pl:"Czarna bluza z wyrazistą grafiką",en:"Black sweatshirt with bold graphic",de:"Schwarzes Sweatshirt mit Grafik",fr:"Sweat noir à grand motif",es:"Sudadera negra con gráfico"},price:149.00,art:"AAPE",category:"Bluzy",image:"prod-aape-top.jpg",tag:"GRAPHIC"},
+ {id:5,name:{pl:"Sneakersy Nike retro",en:"Nike retro sneakers",de:"Nike Retro-Sneaker",fr:"Baskets Nike rétro",es:"Zapatillas Nike retro"},desc:{pl:"Biało-czerwony akcent · styl Y2K",en:"White and red accents · Y2K style",de:"Weiß-rote Akzente · Y2K-Stil",fr:"Détails blanc et rouge · style Y2K",es:"Detalles blancos y rojos · estilo Y2K"},price:219.00,art:"NIKE",category:"Obuwie",image:"prod-nike-sneakers.jpg",tag:"Y2K"},
+ {id:6,name:{pl:"Kurtka Nike Shox",en:"Nike Shox jacket",de:"Nike Shox Jacke",fr:"Veste Nike Shox",es:"Chaqueta Nike Shox"},desc:{pl:"Czarna wiatrówka w sportowym stylu",en:"Black sporty windbreaker",de:"Schwarze sportliche Windjacke",fr:"Coupe-vent noir sportif",es:"Cortavientos negro deportivo"},price:249.00,art:"SHOX",category:"Kurtki",image:"prod-nike-shox-jacket.jpg",tag:"SPORT"},
+ {id:7,name:{pl:"Bluza Homeboy stripe",en:"Homeboy stripe sweatshirt",de:"Homeboy Streifen-Sweatshirt",fr:"Sweat Homeboy à bandes",es:"Sudadera Homeboy de rayas"},desc:{pl:"Szaro-czarna bluza z szerokimi pasami",en:"Grey and black sweatshirt with bold stripes",de:"Grau-schwarzes Sweatshirt mit Streifen",fr:"Sweat gris et noir à larges bandes",es:"Sudadera gris y negra con franjas"},price:99.00,art:"HOMEBOY",category:"Bluzy",image:"prod-homeboy-sweatshirt.jpg",tag:"STREET"},
+ {id:8,name:{pl:"Kurtka Nike track vintage",en:"Nike vintage track jacket",de:"Nike Vintage-Trainingsjacke",fr:"Veste de survêtement Nike vintage",es:"Chaqueta deportiva Nike vintage"},desc:{pl:"Granatowa kurtka z czerwonymi detalami",en:"Navy jacket with red details",de:"Marineblaue Jacke mit roten Details",fr:"Veste marine avec détails rouges",es:"Chaqueta azul marino con detalles rojos"},price:189.00,art:"NIKE",category:"Kurtki",image:"prod-nike-track-jacket.jpg",tag:"VINTAGE"}
+];
+let activeCategory="Wszystkie", selectedProduct=null, selectedColor="", showFavoritesOnly=false;
+let favorites=loadFavorites();
+function loadFavorites(){try{return JSON.parse(localStorage.getItem("najleuszki-favorites")||"[]").map(Number).filter(Number.isFinite)}catch(e){return []}}
+function saveFavorites(){try{localStorage.setItem("najleuszki-favorites",JSON.stringify(favorites))}catch(e){}}
+function updateFavoriteHeader(){const n=document.getElementById("favCount");if(n)n.textContent=favorites.length;const b=document.getElementById("favoritesBtn");if(b){b.classList.toggle("active",showFavoritesOnly);b.setAttribute("aria-pressed",String(showFavoritesOnly));b.title=showFavoritesOnly?"Pokaż wszystkie produkty":"Pokaż ulubione"}}
+function toggleFavorite(id){id=Number(id);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];saveFavorites();updateFavoriteHeader();renderProducts();if(typeof syncFavorites==="function")syncFavorites()}
+const dict={
+pl:{top:"NAJ£€USZKI.COM · STREETWEAR · KOLEKCJA DEMONSTRACYJNA",shop:"Sklep",about:"O nas",contact:"Kontakt",login:"Konto",eyebrow:"STREETWEAR · URBAN STYLE · NEW DROP",headline:"MIEJSKI STYL.<br>TWÓJ WYBÓR.",subhead:"Ubrania i dodatki, które robią styl. Sprawdź najnowsze dropy i zbuduj swój własny look.",cta:"SPRAWDŹ NOWOŚCI",featured:"Polecane produkty",curated:"Poznaj nasze propozycje",search:"Szukaj produktów...",clear:"Wyczyść",quality:"Jakość ma znaczenie",qualitySub:"Wyselekcjonowane produkty i przejrzyste informacje.",delivery:"Wygodne zakupy",deliverySub:"Prosty proces zamówienia na każdym urządzeniu.",support:"Jesteśmy do dyspozycji",supportSub:"Skontaktuj się z nami — chętnie pomożemy.",footer:"Sklep internetowy — piękne zakupy zaczynają się tutaj.",help:"Potrzebujesz pomocy?",emailNote:"Podmień ten adres na swój przed uruchomieniem sklepu.",yourCart:"Twój koszyk",checkout:"Przejdź do zamówienia",checkoutNote:"To wersja demonstracyjna. Płatności i składanie zamówień wymagają podłączenia operatora płatności i systemu sklepowego.",account:"Twoje konto",password:"Hasło",loginDemo:"Zaloguj (demo)",loginNote:"Logowanie wymaga skonfigurowania bezpiecznego backendu.",add:"Dodaj do koszyka",empty:"Koszyk jest pusty",total:"Razem"},
+en:{top:"FREE SHIPPING OVER €60 · THOUGHTFULLY SELECTED FINDS",shop:"Shop",about:"About",contact:"Contact",login:"Account",eyebrow:"THOUGHTFULLY CURATED · DISTINCTIVE",headline:"Good things.<br>Good choices.",subhead:"Discover a collection selected with quality, style and everyday enjoyment in mind.",cta:"Explore the shop",featured:"Featured products",curated:"Discover our selection",search:"Search products...",clear:"Clear",quality:"Quality matters",qualitySub:"Selected products and clear information.",delivery:"Easy shopping",deliverySub:"A simple checkout journey on every device.",support:"Here to help",supportSub:"Get in touch — we're happy to help.",footer:"Online store — lovely shopping starts here.",help:"Need help?",emailNote:"Replace this address before launching your store.",yourCart:"Your cart",checkout:"Continue to checkout",checkoutNote:"Demo only. Payments and order submission require a payment provider and store backend.",account:"Your account",password:"Password",loginDemo:"Sign in (demo)",loginNote:"Sign-in requires a secure backend.",add:"Add to cart",empty:"Your cart is empty",total:"Total"},
+de:{top:"KOSTENLOSER VERSAND AB 60 € · SORGFÄLTIG AUSGEWÄHLT",shop:"Shop",about:"Über uns",contact:"Kontakt",login:"Konto",eyebrow:"SORGFÄLTIG KURATIERT · BESONDERS",headline:"Gute Dinge.<br>Gute Wahl.",subhead:"Entdecke Produkte, ausgewählt mit Blick auf Qualität, Stil und Freude im Alltag.",cta:"Shop entdecken",featured:"Empfohlene Produkte",curated:"Entdecke unsere Auswahl",search:"Produkte suchen...",clear:"Löschen",quality:"Qualität zählt",qualitySub:"Ausgewählte Produkte und klare Informationen.",delivery:"Einfach einkaufen",deliverySub:"Einfacher Bestellprozess auf jedem Gerät.",support:"Wir helfen gern",supportSub:"Kontaktiere uns — wir helfen gerne.",footer:"Onlineshop — schönes Einkaufen beginnt hier.",help:"Brauchst du Hilfe?",emailNote:"Vor dem Start durch deine Adresse ersetzen.",yourCart:"Dein Warenkorb",checkout:"Zur Kasse",checkoutNote:"Demo-Version. Zahlungen benötigen einen Zahlungsanbieter und ein Shopsystem.",account:"Dein Konto",password:"Passwort",loginDemo:"Anmelden (Demo)",loginNote:"Die Anmeldung benötigt ein sicheres Backend.",add:"In den Warenkorb",empty:"Der Warenkorb ist leer",total:"Gesamt"},
+fr:{top:"LIVRAISON OFFERTE DÈS 60 € · SÉLECTION SOIGNÉE",shop:"Boutique",about:"À propos",contact:"Contact",login:"Compte",eyebrow:"SÉLECTION SOIGNÉE · UNIQUE",headline:"De belles choses.<br>De bons choix.",subhead:"Découvrez une collection choisie pour sa qualité, son style et le plaisir au quotidien.",cta:"Découvrir la boutique",featured:"Produits vedettes",curated:"Découvrez notre sélection",search:"Rechercher des produits...",clear:"Effacer",quality:"La qualité compte",qualitySub:"Des produits sélectionnés et des informations claires.",delivery:"Achats faciles",deliverySub:"Un parcours de commande simple sur tous les appareils.",support:"À votre écoute",supportSub:"Contactez-nous — nous serons ravis de vous aider.",footer:"Boutique en ligne — le plaisir du shopping commence ici.",help:"Besoin d'aide ?",emailNote:"Remplacez cette adresse avant le lancement.",yourCart:"Votre panier",checkout:"Commander",checkoutNote:"Démo uniquement. Les paiements nécessitent un prestataire et un système e-commerce.",account:"Votre compte",password:"Mot de passe",loginDemo:"Connexion (démo)",loginNote:"La connexion nécessite un backend sécurisé.",add:"Ajouter au panier",empty:"Votre panier est vide",total:"Total"},
+es:{top:"ENVÍO GRATIS A PARTIR DE 60 € · SELECCIÓN CUIDADA",shop:"Tienda",about:"Nosotros",contact:"Contacto",login:"Cuenta",eyebrow:"SELECCIÓN CUIDADA · ESPECIAL",headline:"Cosas buenas.<br>Buenas elecciones.",subhead:"Descubre una colección seleccionada pensando en la calidad, el estilo y el disfrute diario.",cta:"Explorar tienda",featured:"Productos destacados",curated:"Descubre nuestra selección",search:"Buscar productos...",clear:"Limpiar",quality:"La calidad importa",qualitySub:"Productos seleccionados e información clara.",delivery:"Compra fácil",deliverySub:"Un proceso de pedido sencillo en cualquier dispositivo.",support:"Estamos para ayudarte",supportSub:"Contáctanos — estaremos encantados de ayudarte.",footer:"Tienda online — las buenas compras empiezan aquí.",help:"¿Necesitas ayuda?",emailNote:"Cambia esta dirección antes de lanzar la tienda.",yourCart:"Tu carrito",checkout:"Ir a pagar",checkoutNote:"Solo demo. Los pagos requieren un proveedor y un sistema de tienda.",account:"Tu cuenta",password:"Contraseña",loginDemo:"Entrar (demo)",loginNote:"El inicio de sesión requiere un backend seguro.",add:"Añadir al carrito",empty:"El carrito está vacío",total:"Total"}
+};
+let lang="pl",cart=[];
+const $=s=>document.querySelector(s);
+function t(k){return (dict[lang]||dict.pl)[k]||dict.pl[k]||k}
+function renderProducts(){
+ let q=($('#search').value||'').trim().toLowerCase();
+ let list=products.filter(p=>(activeCategory==='Wszystkie'||p.category===activeCategory)&&(!showFavoritesOnly||favorites.includes(p.id))&&((p.name[lang]||p.name.pl).toLowerCase().includes(q)||(p.desc[lang]||p.desc.pl).toLowerCase().includes(q)||(p.category||'').toLowerCase().includes(q)));
+ let sort=$('#sortProducts')?.value||'featured';
+ if(sort==='price-asc')list.sort((a,b)=>a.price-b.price);
+ if(sort==='price-desc')list.sort((a,b)=>b.price-a.price);
+ const count=$('#productCount');if(count)count.textContent=`${list.length} ${list.length===1?'produkt':list.length<5?'produkty':'produktów'}`;
+ $('#products').innerHTML=list.map(p=>`<article class="product">
+  <div class="photo"><span class="tag">${p.tag}</span><img loading="lazy" src="${p.image}" alt="${p.name.pl}" onerror="this.style.display='none'"><button class="like-btn ${favorites.includes(p.id)?'liked':''}" data-like="${p.id}" type="button" aria-label="${favorites.includes(p.id)?'Usuń z ulubionych':'Dodaj do ulubionych'}" aria-pressed="${favorites.includes(p.id)}">${favorites.includes(p.id)?'♥':'♡'}</button></div>
+  <div class="product-meta"><span class="category-label">${p.category}</span><span class="category-label">${p.tag}</span></div>
+  <h3>${p.name[lang]||p.name.pl}</h3><p>${p.desc[lang]||p.desc.pl}</p>
+  <div class="price">${p.price.toFixed(2).replace('.',',')} zł</div>
+  <div class="product-actions"><button class="ghost details" data-id="${p.id}">Zobacz produkt</button><button class="solid add" data-id="${p.id}">${t('add')}</button></div>
+ </article>`).join('')||(showFavoritesOnly?'<div class="fav-empty"><b>Nie masz jeszcze ulubionych produktów</b>Kliknij serduszko przy produkcie, aby zapisać go tutaj.</div>':'<p>Nie znaleziono produktów. Zmień kategorię lub wyszukiwaną frazę.</p>');
+ document.querySelectorAll('.add,.details').forEach(b=>b.onclick=()=>openDetails(+b.dataset.id));
+ document.querySelectorAll('.like-btn').forEach(b=>b.onclick=()=>toggleFavorite(b.dataset.like));
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.category===activeCategory));updateFavoriteHeader();
+}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{let v=t(el.dataset.i18n);el.innerHTML=v});$("[data-placeholder=search]").placeholder=t("search");renderProducts();renderCart()}
+function openDetails(id){let p=products.find(x=>x.id===id);selectedProduct=p;selectedColor=(p.id===2||p.id===3||p.id===8)?"Granatowy":"Czarny";$("#detailImage").src=p.image;$("#detailImage").alt=p.name.pl;$("#detailCategory").textContent=p.category;$("#detailName").textContent=p.name[lang]||p.name.pl;$("#detailDesc").textContent=p.desc[lang]||p.desc.pl;$("#detailPrice").textContent=p.price.toFixed(2).replace(".",",")+" zł";let sizes=p.category==="Obuwie"?["40","41","42","43","44","45","46"]:["S","M","L","XL","XXL"];$("#detailSize").innerHTML=sizes.map((x,i)=>`<option value="${x}" ${x==="L"||x==="42"?"selected":""}>${x}</option>`).join("");let colors=(p.id===2||p.id===3||p.id===8)?["Granatowy","Czarny","Szary"]:p.id===5?["Biały / czerwony","Czarny"]:["Czarny","Szary","Biały"];$("#detailColors").innerHTML=colors.map((c,i)=>`<button type="button" class="${c===selectedColor?"selected":""}" data-color="${c}">${c}</button>`).join("");document.querySelectorAll("#detailColors button").forEach(b=>b.onclick=()=>{selectedColor=b.dataset.color;document.querySelectorAll("#detailColors button").forEach(x=>x.classList.toggle("selected",x===b))});$("#detailModal").classList.add("open")}
+function add(id,size="",color=""){cart.push({id,size,color});renderCart()}
+function renderCart(){$("#count").textContent=cart.length;$("#cartItems").innerHTML=cart.length?cart.map(item=>{let p=products.find(x=>x.id===item.id);return `<div class="cart-row"><span>${p.name[lang]||p.name.pl}<br><small>Rozmiar: ${item.size||"nie wybrano"} · Kolor: ${item.color||"domyślny"}</small></span><b>${p.price.toFixed(2).replace(".",",")} zł</b></div>`}).join(""):`<p>${t("empty")}</p>`;let sum=cart.reduce((s,item)=>s+products.find(p=>p.id===item.id).price,0);$("#total").textContent=t("total")+": "+sum.toFixed(2).replace(".",",")+" zł"}
+$("#closeDetail").onclick=()=>$("#detailModal").classList.remove("open");$("#detailModal").onclick=e=>{if(e.target.id==="detailModal")$("#detailModal").classList.remove("open")};$("#detailAdd").onclick=()=>{if(!selectedProduct)return;add(selectedProduct.id,$("#detailSize").value,selectedColor);$("#detailModal").classList.remove("open");$("#drawer").classList.add("open")};$("#language").onchange=e=>{lang=e.target.value;applyLang()};$("#search").oninput=renderProducts;$("#sortProducts").onchange=renderProducts;document.querySelectorAll(".filter").forEach(b=>b.onclick=()=>{activeCategory=b.dataset.category;renderProducts()});$("#clearSearch").onclick=()=>{$("#search").value="";renderProducts()};$("#cartBtn").onclick=()=>$("#drawer").classList.add("open");$("#closeCart").onclick=()=>$("#drawer").classList.remove("open");$("#loginBtn").onclick=()=>$("#loginModal").classList.add("open");$("#closeLogin").onclick=()=>$("#loginModal").classList.remove("open");$("#checkout").onclick=()=>alert("To demo. Podłącz operatora płatności i backend, aby uruchomić zamówienia.");$("#favoritesBtn").onclick=()=>{showFavoritesOnly=!showFavoritesOnly;activeCategory="Wszystkie";document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b.dataset.category==="Wszystkie"));$("#sklep").scrollIntoView({behavior:"smooth"});renderProducts()};applyLang();
+
+// Konto i synchronizacja ulubionych: wymaga własnego projektu Supabase.
+const SUPABASE_URL = "UZUPELNIJ_SUPABASE_URL";
+const SUPABASE_ANON_KEY = "UZUPELNIJ_SUPABASE_ANON_KEY";
+let supabaseClient = null, currentUser = null;
+const accountStatus = document.getElementById("accountStatus");
+const authMessage = document.getElementById("authMessage");
+function setAccountUI(user){currentUser=user;document.getElementById("signInBtn").style.display=user?"none":"block";document.getElementById("signUpBtn").style.display=user?"none":"block";document.getElementById("signOutBtn").style.display=user?"block":"none";accountStatus.textContent=user?`Zalogowano jako ${user.email}. Ulubione są powiązane z tym kontem.`:"Nie jesteś zalogowany. Zaloguj się lub utwórz konto.";}
+async function syncFavorites(){if(!supabaseClient||!currentUser)return;const {error}=await supabaseClient.from("user_favorites").upsert({user_id:currentUser.id,product_ids:favorites,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(error)authMessage.textContent="Nie udało się zsynchronizować ulubionych: "+error.message;else authMessage.textContent="Ulubione zapisane na koncie — będą dostępne po zalogowaniu na innym urządzeniu.";}
+async function loadCloudFavorites(){if(!supabaseClient||!currentUser)return;const {data,error}=await supabaseClient.from("user_favorites").select("product_ids").eq("user_id",currentUser.id).maybeSingle();if(error){authMessage.textContent="Błąd pobierania ulubionych: "+error.message;return;}if(data&&Array.isArray(data.product_ids)){favorites=data.product_ids.map(Number).filter(Number.isFinite);saveFavorites();updateFavoriteHeader();renderProducts();}else{await syncFavorites();}}
+if(SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("UZUPELNIJ") && SUPABASE_ANON_KEY && !SUPABASE_ANON_KEY.includes("UZUPELNIJ") && window.supabase){supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);supabaseClient.auth.getSession().then(async({data})=>{setAccountUI(data.session?.user||null);if(currentUser)await loadCloudFavorites();});supabaseClient.auth.onAuthStateChange(async(_event,session)=>{setAccountUI(session?.user||null);if(currentUser)await loadCloudFavorites();});}else{setAccountUI(null);authMessage.textContent="Synchronizacja między urządzeniami nie jest jeszcze aktywna. Uzupełnij dane Supabase według instrukcji w pliku KONFIGURACJA-KONTA.txt.";}
+document.getElementById("signInBtn").onclick=async()=>{if(!supabaseClient){authMessage.textContent="Najpierw skonfiguruj Supabase — instrukcja jest w pliku KONFIGURACJA-KONTA.txt.";return;}const email=document.getElementById("accountEmail").value.trim(),password=document.getElementById("accountPassword").value;if(!email||!password){authMessage.textContent="Wpisz email i hasło.";return;}const {error}=await supabaseClient.auth.signInWithPassword({email,password});authMessage.textContent=error?error.message:"Logowanie udane.";};
+document.getElementById("signUpBtn").onclick=async()=>{if(!supabaseClient){authMessage.textContent="Najpierw skonfiguruj Supabase — instrukcja jest w pliku KONFIGURACJA-KONTA.txt.";return;}const email=document.getElementById("accountEmail").value.trim(),password=document.getElementById("accountPassword").value;if(!email||password.length<8){authMessage.textContent="Wpisz poprawny email i hasło (minimum 8 znaków).";return;}const {error}=await supabaseClient.auth.signUp({email,password});if(error){authMessage.textContent=error.message;}else{localStorage.setItem('naj-welcome25','yes');authMessage.textContent="Konto utworzone. Twój bonus −25% na pierwsze zamówienie: WITAJ25. Sprawdź email, aby potwierdzić rejestrację.";}};
+document.getElementById("signOutBtn").onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();setAccountUI(null);};
+
+// Wersja 6: profil, podgląd historii zamówień i lokalny panel katalogu (DEMO).
+const profileKeys=['profileName','profilePhone','profileStreet','profileZip','profileCity'];
+function loadProfile(){try{const d=JSON.parse(localStorage.getItem('naj-profile')||'{}');profileKeys.forEach(k=>{const el=document.getElementById(k);if(el)el.value=d[k]||'';});}catch(e){}}
+function saveProfile(){const d={};profileKeys.forEach(k=>d[k]=document.getElementById(k).value.trim());localStorage.setItem('naj-profile',JSON.stringify(d));document.getElementById('profileMessage').textContent='Dane zapisane na tym urządzeniu.';}
+document.getElementById('saveProfile').addEventListener('click',saveProfile);loadProfile();
+function renderDemoOrders(){const box=document.getElementById('orderHistory');let orders=[];try{orders=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(e){}box.innerHTML=orders.length?'<p class="notice">Ostatnie zamówienia zapisane na tym urządzeniu:</p>'+orders.map(o=>`<div class="order-demo"><b>${o.number}</b> · ${o.date}<br>${o.items} · <strong>${o.total}</strong><br>Status: ${o.status}</div>`).join(''):'<div class="order-demo">Nie masz jeszcze zamówień. Zamówienia demonstracyjne pojawią się tutaj po wypełnieniu formularza.</div>';}
+renderDemoOrders();
+
+function renderAdmin(){
+ const box=document.getElementById('adminProducts');
+ box.innerHTML=products.map(p=>`<div class="admin-row"><div><b>${p.name.pl}</b><small>${p.category}</small></div><label><small>Cena zł</small><input type="number" min="0" step="0.01" data-price="${p.id}" value="${p.price.toFixed(2)}"></label><label><small>Stan demo</small><input type="number" min="0" step="1" data-stock="${p.id}" value="${localStorage.getItem('naj-stock-'+p.id)??'5'}"></label></div>`).join('')+'<button class="solid" id="saveCatalogDemo" style="margin-top:14px">Zapisz zmiany demo</button><p class="notice" id="adminMessage">Zmiany są lokalne i nie są publikowane w sklepie.</p>';
+ document.getElementById('saveCatalogDemo').onclick=()=>{
+  box.querySelectorAll('[data-price]').forEach(i=>{const p=products.find(x=>x.id===Number(i.dataset.price));if(p)p.price=Math.max(0,Number(i.value)||0)});
+  box.querySelectorAll('[data-stock]').forEach(i=>localStorage.setItem('naj-stock-'+i.dataset.stock,String(Math.max(0,parseInt(i.value||'0',10)))));
+  renderProducts();document.getElementById('adminMessage').textContent='Katalog demonstracyjny zapisany na tym urządzeniu.';renderAdminStats();
+ };
+ renderAdminStats();
+}
+function getDemoOrders(){try{return JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(e){return []}}
+function renderAdminStats(){
+ const orders=getDemoOrders(),total=orders.reduce((n,o)=>n+Number(String(o.total||'0').replace(',','.').replace(/[^\d.]/g,'')),0);
+ const stock=products.reduce((n,p)=>n+Number(localStorage.getItem('naj-stock-'+p.id)??5),0);
+ document.getElementById('adminStats').innerHTML=`<div class="admin-stat"><b>${products.length}</b><span>Produkty w katalogu</span></div><div class="admin-stat"><b>${orders.length}</b><span>Zamówienia demo</span></div><div class="admin-stat"><b>${stock}</b><span>Suma stanów demo</span></div>`;
+ const target=document.getElementById('adminOrders');
+ target.innerHTML=orders.length?orders.map(o=>`<div class="admin-order"><b>${o.number||'Zamówienie demo'}</b> · ${o.date||''}<br>${o.items||''}<br><strong>${o.total||''}</strong><br><span class="muted">${o.status||'Zapisane lokalnie'}</span></div>`).join(''):'<p class="notice">Brak zamówień demonstracyjnych na tym urządzeniu.</p>';
+}
+document.getElementById('adminOpen').onclick=()=>{renderAdmin();document.getElementById('adminModal').classList.add('open')};
+document.getElementById('closeAdmin').onclick=()=>document.getElementById('adminModal').classList.remove('open');
+document.getElementById('exportOrders').onclick=()=>{
+ const orders=getDemoOrders();if(!orders.length){document.getElementById('adminExportMessage').textContent='Brak zamówień do eksportu.';return;}
+ const rows=[['Numer','Data','Produkty','Kwota','Status'],...orders.map(o=>[o.number,o.date,o.items,o.total,o.status])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='naj-euszki-zamowienia-demo.csv';a.click();URL.revokeObjectURL(url);
+ document.getElementById('adminExportMessage').textContent='Przygotowano eksport lokalnych danych demo.';
+};
+
+
+// Ekran powitalny: grafika marki wyświetla się przy każdym wejściu na stronę.
+(function(){
+ const splash=document.getElementById('introSplash');
+ const enter=document.getElementById('introEnter');
+ const skip=document.getElementById('introSkip');
+ function openStore(){
+   if(!splash)return;
+   splash.style.transition='opacity .45s ease';
+   splash.style.opacity='0';
+   document.body.classList.remove('intro-open');
+   setTimeout(()=>splash.remove(),460);
+ }
+ enter?.addEventListener('click',openStore);
+ skip?.addEventListener('click',openStore);
+})();
+
+
+// V12 — formularz zamówienia demonstracyjnego; brak wysyłki do sklepu i płatności online.
+(function(){
+ const open=document.getElementById('checkout'), modal=document.getElementById('orderModal');
+ const close=document.getElementById('closeOrder'), form=document.getElementById('orderForm');
+ const summary=document.getElementById('orderSummary'), msg=document.getElementById('orderMessage');
+ function refreshSummary(){
+   if(!window.cart || !cart.length){summary.textContent='Koszyk jest pusty.';return;}
+   const lines=cart.map(it=>{const p=products.find(x=>x.id===it.id);return `<div>${p.name.pl} · ${it.size||'rozmiar nie wybrany'} · ${it.color||'kolor domyślny'} — ${p.price.toFixed(2).replace('.',',')} zł</div>`}).join('');
+   const subtotal=cart.reduce((n,it)=>n+products.find(p=>p.id===it.id).price,0);
+   const eligible=localStorage.getItem('naj-welcome25')==='yes' && localStorage.getItem('naj-welcome25-used')!=='yes';
+   const discount=eligible?subtotal*.25:0, total=subtotal-discount;
+   summary.innerHTML=lines+`<hr>Wartość produktów: ${subtotal.toFixed(2).replace('.',',')} zł`+(eligible?`<br><b>Bonus rejestracyjny −25%: −${discount.toFixed(2).replace('.',',')} zł</b>`:'')+`<br><b>Do zapłaty: ${total.toFixed(2).replace('.',',')} zł</b>`;
+ }
+ open?.addEventListener('click',()=>{
+   if(!cart.length){alert('Dodaj najpierw produkt do koszyka.');return;}
+   refreshSummary();msg.textContent='';modal.classList.add('open');
+ });
+ close?.addEventListener('click',()=>modal.classList.remove('open'));
+ modal?.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+ form?.addEventListener('submit',e=>{
+   e.preventDefault(); if(!form.reportValidity())return;
+   const items=cart.map(it=>{const p=products.find(x=>x.id===it.id);return {name:p.name.pl,size:it.size,color:it.color,price:p.price}});
+   const subtotal=items.reduce((n,x)=>n+x.price,0);
+   const eligible=localStorage.getItem('naj-welcome25')==='yes' && localStorage.getItem('naj-welcome25-used')!=='yes';
+   const discount=eligible?subtotal*.25:0, total=subtotal-discount;
+   let orders=[];try{orders=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(_){}
+   const order={number:'DEMO-'+Date.now().toString().slice(-8),date:new Date().toLocaleString('pl-PL'),items:items.map(x=>x.name+' ('+x.size+')').join(', '),total:total.toFixed(2).replace('.',',')+' zł',subtotal:subtotal.toFixed(2).replace('.',',')+' zł',discount:discount.toFixed(2).replace('.',',')+' zł',status:'Zapisane lokalnie — demo',customer:{name:orderName.value,email:orderEmail.value,phone:orderPhone.value,street:orderStreet.value,zip:orderZip.value,city:orderCity.value,delivery:orderDelivery.value,notes:orderNotes.value}};
+   orders.unshift(order);localStorage.setItem('naj-demo-orders',JSON.stringify(orders));
+   if(eligible)localStorage.setItem('naj-welcome25-used','yes');
+   cart=[];renderCart();form.reset();msg.textContent='Zamówienie demonstracyjne zapisane na tym urządzeniu. Nie zostało wysłane do sprzedawcy ani opłacone.';
+   setTimeout(()=>{modal.classList.remove('open');document.getElementById('drawer').classList.remove('open')},2400);
+ });
+})();
+
 </script></body></html>
