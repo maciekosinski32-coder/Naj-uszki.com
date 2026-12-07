@@ -37,3 +37,28 @@ a{color:var(--ne-gold);text-decoration:none}a:hover{color:#f1d58a}
 .woocommerce-message::before,.woocommerce-info::before{color:var(--ne-gold)}
 input,select,textarea{max-width:100%;padding:11px;border:1px solid var(--ne-border);background:#171612;color:var(--ne-text)}
 @media(max-width:760px){.ne-header-inner{flex-wrap:wrap;padding:14px 0}.ne-nav{order:3;width:100%;overflow:auto}.ne-nav ul{gap:16px}.ne-actions{margin-left:auto}.ne-container,.ne-header-inner,.ne-footer-inner{width:min(100% - 24px,1240px)}}
+
+/* Homepage and category presentation */
+.ne-home-hero{position:relative;min-height:500px;display:flex;align-items:center;overflow:hidden;border:1px solid var(--ne-border);border-radius:8px;background:radial-gradient(ellipse at 82% 45%,#3b321d 0%,#1d1b15 36%,#10100e 76%);margin-bottom:54px}
+.ne-home-copy{position:relative;z-index:2;width:min(590px,58%);padding:clamp(28px,6vw,76px)}
+.ne-kicker{display:block;color:var(--ne-gold);font-size:11px;font-weight:900;letter-spacing:.22em}
+.ne-home-copy h1{font-size:clamp(42px,6vw,76px);line-height:.96;letter-spacing:-.06em;text-transform:uppercase;margin:18px 0}
+.ne-home-copy p{max-width:430px;color:#d0c8b7;font-size:17px;line-height:1.75;margin:0 0 25px}
+.ne-home-art{position:absolute;inset:0 0 0 auto;width:55%;background:linear-gradient(90deg,#11100d 0%,#11100d00 42%),url('../../historia-2001.png') center/cover no-repeat;opacity:.82}
+.ne-home-section{margin:54px 0}
+.ne-section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.ne-section-head h2,.ne-home-note h2{font-size:clamp(28px,4vw,42px);line-height:1.05;letter-spacing:-.04em;text-transform:uppercase;margin:8px 0 0}
+.ne-category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ne-category-grid a{min-height:190px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;background:linear-gradient(145deg,#272319,#15130f);border:1px solid var(--ne-border);color:var(--ne-text);transition:transform .2s,border-color .2s}
+.ne-category-grid a:hover{transform:translateY(-3px);border-color:var(--ne-gold)}
+.ne-category-grid span{color:var(--ne-gold);font-size:12px;font-weight:900}
+.ne-category-grid strong{font-size:26px;text-transform:uppercase}
+.ne-category-grid small{color:var(--ne-muted)}
+.ne-text-link{font-weight:800}
+.ne-home-note{margin:58px 0 0;padding:48px 24px;text-align:center;background:#191710;border:1px solid var(--ne-border)}
+.ne-home-note p{color:var(--ne-muted)}
+.ne-placeholder{padding:30px;border:1px dashed var(--ne-border);color:var(--ne-muted)}
+.woocommerce ul.products{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.woocommerce ul.products::before,.woocommerce ul.products::after{display:none!important}
+.woocommerce ul.products li.product{width:auto!important;float:none!important;margin:0!important}
+@media(max-width:760px){.ne-home-hero{min-height:570px;align-items:flex-end}.ne-home-copy{width:100%;padding:28px 22px;background:linear-gradient(0deg,#11100d 0%,#11100dcc 62%,transparent 100%)}.ne-home-art{width:100%;height:72%;background-position:center 35%;background-image:linear-gradient(0deg,#11100d 0%,transparent 75%),url('../../historia-2001.png')}.ne-category-grid{grid-template-columns:1fr}.ne-category-grid a{min-height:145px}.woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
