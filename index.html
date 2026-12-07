@@ -444,6 +444,38 @@ body.intro-open{overflow:hidden}
 @media(max-width:380px){.nav .logo img{width:150px!important;height:68px!important}}
 </style>
 
+
+<style id="monitor-logo-final-fix">
+/* Zakryj stare elementy na ekranie monitora i pokaż wyłącznie aktualne logo */
+.brand-history-image .monitor-brand{
+ position:absolute!important;
+ left:10%!important;
+ top:31%!important;
+ width:87%!important;
+ height:45%!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ padding:2%!important;
+ box-sizing:border-box!important;
+ background:#050505!important;
+ clip-path:polygon(0 0, 97% 4%, 100% 94%, 3% 100%)!important;
+ transform:none!important;
+ overflow:hidden!important;
+ z-index:10!important;
+}
+.brand-history-image .monitor-brand img{
+ display:block!important;
+ width:90%!important;
+ max-width:90%!important;
+ height:90%!important;
+ max-height:90%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ filter:none!important;
+}
+</style>
+
 </head>
 <body class="intro-open">
 <div id="introSplash" role="dialog" aria-label="Witamy w Naj£€uszki.com"><img class="intro-wordmark" src="logo-naj-euszki-transparent.png" alt="Logo Naj£€uszki.com"><div class="intro-photo-wrap"><img class="intro-photo" src="historia-2001.png" alt="Naj£€uszki.com — nasza historia"><div class="intro-monitor-brand" aria-hidden="true"><img src="logo-naj-euszki-transparent.png" alt=""></div></div><button class="intro-enter" id="introEnter" type="button">Wejdź do sklepu →</button><button class="intro-skip" id="introSkip" type="button">Pomiń</button></div>
