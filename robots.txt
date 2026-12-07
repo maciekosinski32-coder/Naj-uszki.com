@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://maciekosinski32-coder.github.io/Naj-uszki.com/sitemap.xml
