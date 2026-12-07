@@ -1,0 +1,39 @@
+/*
+Theme Name: Naj£€uszki Store
+Theme URI: https://github.com/maciekosinski32-coder/Naj-uszki.com
+Author: Naj£€uszki.com
+Description: Lekki motyw WooCommerce w stylistyce czerni i złota dla sklepu Naj£€uszki.com.
+Version: 0.1.0
+Requires at least: 6.4
+Tested up to: 6.8
+Requires PHP: 8.0
+License: GPL-2.0-or-later
+Text Domain: najeuszki-store
+*/
+:root{--ne-bg:#11100d;--ne-panel:#191710;--ne-text:#f5f1e7;--ne-muted:#b8b09e;--ne-gold:#d7b45a;--ne-border:#51462f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ne-bg);color:var(--ne-text);font:16px/1.6 Arial,Helvetica,sans-serif}
+a{color:var(--ne-gold);text-decoration:none}a:hover{color:#f1d58a}
+.ne-top{padding:9px 16px;text-align:center;background:var(--ne-gold);color:#17130a;font-size:11px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.ne-header{background:#15130f;border-bottom:1px solid var(--ne-border)}
+.ne-header-inner,.ne-container,.ne-footer-inner{width:min(1240px,calc(100% - 36px));margin:auto}
+.ne-header-inner{min-height:84px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ne-brand{font-weight:950;font-size:clamp(20px,3vw,30px);letter-spacing:-.06em;color:var(--ne-text)}
+.ne-brand img{max-width:220px;max-height:68px;object-fit:contain}
+.ne-nav ul{display:flex;gap:22px;list-style:none;padding:0;margin:0}
+.ne-nav a{color:var(--ne-text);font-size:12px;font-weight:800;text-transform:uppercase}
+.ne-actions{display:flex;gap:12px;align-items:center}
+.ne-button,.button,.woocommerce a.button,.woocommerce button.button,.woocommerce input.button{display:inline-block;background:var(--ne-gold)!important;color:#17130a!important;border:1px solid var(--ne-gold)!important;border-radius:4px;padding:12px 18px!important;font-weight:900!important}
+.ne-main{min-height:60vh;padding:38px 0 64px}
+.ne-title{font-size:clamp(30px,5vw,52px);line-height:1.02;letter-spacing:-.045em;text-transform:uppercase;margin:0 0 24px}
+.ne-footer{border-top:2px solid var(--ne-gold);background:#090909;padding:34px 0;color:var(--ne-muted)}
+.woocommerce ul.products li.product,.woocommerce div.product,.woocommerce-cart-form,.woocommerce-checkout form{background:var(--ne-panel);border:1px solid #302b20;padding:12px;border-radius:4px}
+.woocommerce ul.products li.product a img{aspect-ratio:3/4;object-fit:cover}
+.woocommerce ul.products li.product .woocommerce-loop-product__title{color:var(--ne-text);font-size:15px}
+.woocommerce div.product .product_title{color:var(--ne-text)}
+.woocommerce div.product p.price,.woocommerce ul.products li.product .price{color:var(--ne-gold)}
+.woocommerce span.onsale{background:var(--ne-gold);color:#17130a}
+.woocommerce-message,.woocommerce-info{border-top-color:var(--ne-gold);background:#201d15;color:var(--ne-text)}
+.woocommerce-message::before,.woocommerce-info::before{color:var(--ne-gold)}
+input,select,textarea{max-width:100%;padding:11px;border:1px solid var(--ne-border);background:#171612;color:var(--ne-text)}
+@media(max-width:760px){.ne-header-inner{flex-wrap:wrap;padding:14px 0}.ne-nav{order:3;width:100%;overflow:auto}.ne-nav ul{gap:16px}.ne-actions{margin-left:auto}.ne-container,.ne-header-inner,.ne-footer-inner{width:min(100% - 24px,1240px)}}
