@@ -741,4 +741,30 @@ document.getElementById('exportOrders').onclick=()=>{
  });
 })();
 
-</script></body></html>
+</script>
+<!-- Logo alignment fix: place the transparent mark inside the monitor screen on both views -->
+<style>
+/* Na ekranie komputera zakrywamy stary napis czernią ekranu i kładziemy nasze przezroczyste logo. */
+#introSplash .intro-monitor-brand{
+  left:25%!important; top:34%!important; width:63%!important; height:8%!important;
+  padding:0!important; background:#080808!important; border:0!important;
+  border-radius:0!important; box-shadow:none!important; overflow:hidden!important;
+  transform:none!important;
+}
+#introSplash .intro-monitor-brand img{
+  display:block!important; width:100%!important; height:100%!important;
+  object-fit:contain!important; object-position:center!important; filter:none!important;
+}
+.brand-history-image .monitor-brand{
+  left:25%!important; top:34%!important; width:63%!important; height:8%!important;
+  padding:0!important; background:#080808!important; border:0!important;
+  border-radius:0!important; box-shadow:none!important; overflow:hidden!important;
+  transform:none!important;
+}
+.brand-history-image .monitor-brand img{
+  display:block!important; width:100%!important; height:100%!important;
+  object-fit:contain!important; object-position:center!important; filter:none!important;
+}
+</style>
+
+</body></html>
