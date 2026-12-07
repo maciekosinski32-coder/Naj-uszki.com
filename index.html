@@ -279,6 +279,35 @@ body.intro-open{overflow:hidden}
 .brand-ribbon{gap:10px;font-size:9px}
 .nav{gap:8px}.actions{gap:5px}
 }</style>
+<style>
+/* FINAL HERO OVERRIDE: prominent brand story layout */
+.hero{padding:18px 18px 0!important}
+.hero-inner{min-height:620px!important;padding:54px!important;display:flex!important;align-items:center!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;border:1px solid #554629!important;border-radius:18px!important;background:#090908!important;box-shadow:0 24px 70px #0008!important}
+.hero-inner:before{content:""!important;display:block!important;position:absolute!important;inset:0!important;z-index:0!important;background:linear-gradient(90deg,#090908 0%,#090908 31%,rgba(9,9,8,.95) 41%,rgba(9,9,8,.45) 59%,rgba(9,9,8,.02) 82%)!important}
+.hero-inner:after{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;inset:0 0 0 auto!important;width:68%!important;background:url('historia-2001.png') center 43%/cover no-repeat!important;mask-image:linear-gradient(90deg,transparent 0%,#000 24%)!important}
+.hero-inner>div{position:relative!important;z-index:2!important;width:48%!important;max-width:560px!important}
+.hero .eyebrow{color:#e5c16e!important;font-size:12px!important;letter-spacing:.3em!important}
+.hero h1{font-size:clamp(46px,5.6vw,78px)!important;line-height:.98!important;margin:18px 0!important}
+.hero p{font-size:17px!important;line-height:1.75!important;max-width:450px!important}
+.brand-story-teaser{display:grid!important;grid-template-columns:1.05fr .95fr!important;gap:32px!important;align-items:center!important;max-width:1200px!important;margin:24px auto 18px!important;padding:30px!important;background:#17150f!important;border:1px solid #51452d!important;border-radius:16px!important;color:#f5f1e7!important}
+.brand-story-teaser img{width:100%!important;height:360px!important;object-fit:cover!important;border-radius:10px!important;display:block!important}
+.brand-story-teaser .teaser-kicker{color:#d7b45a!important;font-size:12px!important;font-weight:900!important;letter-spacing:.22em!important}
+.brand-story-teaser h2{font-size:clamp(34px,4.4vw,52px)!important;line-height:1.02!important;margin:14px 0!important;color:#fff!important}
+.brand-story-teaser p{font-size:17px!important;line-height:1.8!important;color:#c5bdad!important;margin:0 0 22px!important}
+.brand-story-teaser a{display:inline-block!important;background:#d7b45a!important;color:#17130a!important;text-decoration:none!important;padding:15px 24px!important;border-radius:6px!important;font-weight:900!important}
+@media(max-width:650px){
+.hero{padding:12px 10px 0!important}
+.hero-inner{min-height:760px!important;padding:26px 20px!important;align-items:flex-end!important}
+.hero-inner:before{background:linear-gradient(0deg,#090908 0%,rgba(9,9,8,.97) 34%,rgba(9,9,8,.55) 60%,rgba(9,9,8,.04) 100%)!important}
+.hero-inner:after{width:100%!important;height:64%!important;inset:0 0 auto!important;background-position:58% center!important;mask-image:linear-gradient(180deg,#000 0%,#000 60%,transparent 100%)!important}
+.hero-inner>div{width:100%!important;max-width:100%!important}
+.hero h1{font-size:clamp(40px,11vw,56px)!important}
+.hero p{font-size:15px!important}
+.brand-story-teaser{grid-template-columns:1fr!important;gap:18px!important;margin:18px 12px 12px!important;padding:18px!important}
+.brand-story-teaser img{height:270px!important}
+.brand-story-teaser h2{font-size:36px!important}
+}
+</style>
 </head>
 <body class="intro-open">
 <div id="introSplash" role="dialog" aria-label="Witamy w Naj£€uszki.com"><img class="intro-wordmark" src="logo-naj-euszki-transparent.png" alt="Logo Naj£€uszki.com"><img class="intro-photo" src="historia-2001.png" alt="Naj£€uszki.com — nasza historia"><button class="intro-enter" id="introEnter" type="button">Wejdź do sklepu →</button><button class="intro-skip" id="introSkip" type="button">Pomiń</button></div>
@@ -288,8 +317,9 @@ body.intro-open{overflow:hidden}
 <div class="links"><a href="#sklep" data-i18n="shop">Sklep</a><a href="#about" data-i18n="about">O nas</a><a href="#historia">Historia</a><a href="#contact" data-i18n="contact">Kontakt</a></div>
 <div class="actions"><select class="lang" id="language" aria-label="Language"><option value="pl">PL</option><option value="en">EN</option><option value="de">DE</option><option value="fr">FR</option><option value="es">ES</option></select><button class="fav-toggle" id="favoritesBtn" type="button" aria-pressed="false" title="Pokaż ulubione"><span class="heart" aria-hidden="true">♡</span><span>Ulubione (<span id="favCount">0</span>)</span></button><button class="ghost" id="loginBtn" data-i18n="login">Konto</button><button class="solid" id="cartBtn">Koszyk (<span id="count">0</span>)</button></div></nav></header>
 <main><section class="hero"><div class="hero-inner"><div><div class="eyebrow">NAJ£€USZKI.COM · STREETWEAR</div><h1>Ciuszki, które<br><em>robią wrażenie.</em></h1><p>Odkryj styl inspirowany klasyką streetwearu, vintage i estetyką Y2K. Poznaj naszą demonstracyjną kolekcję.</p><div class="hero-cta"><a class="hero-button" href="#sklep">ZOBACZ KOLEKCJĘ ↗</a><a class="hero-secondary" href="#historia">POZNAJ HISTORIĘ</a></div></div></div></section>
-<div class="brand-ribbon" aria-label="Kategorie stylu"><span>VINTAGE</span><span>✦</span><span>STREETWEAR</span><span>✦</span><span>Y2K</span><span>✦</span><span>URBAN STYLE</span></div>
 <section class="brand-story-teaser" aria-label="Historia marki"><div><span class="teaser-kicker">NAJ£€USZKI.COM · OD 2001 ROKU</span><h2>Każda marka ma swój początek. Nasza zaczęła się od pasji.</h2><p>Poznaj opowieść o pierwszych aukcjach, starym komputerze i pomyśle, który stał się inspiracją dla Naj£€uszki.com.</p><a href="#historia">POZNAJ NASZĄ HISTORIĘ ↗</a></div><img src="historia-2001.png" alt="Ilustracja początków Naj£€uszki.com przy komputerze i ubraniach"></section>
+ <div class="brand-ribbon" aria-label="Kategorie stylu"><span>VINTAGE</span><span>✦</span><span>STREETWEAR</span><span>✦</span><span>Y2K</span><span>✦</span><span>URBAN STYLE</span></div>
+
 <section class="wrap" id="sklep"><div class="section-head"><div><h2 data-i18n="featured">POLECANE PRODUKTY</h2><p data-i18n="curated">Sprawdź, co teraz nosimy</p></div></div><div class="categories"><a href="#sklep">Koszulki</a><a href="#sklep">Bluzy</a><a href="#sklep">Spodnie</a><a href="#sklep">Kurtki</a><a href="#sklep">Komplety</a><a href="#sklep">Akcesoria</a></div><div class="toolbar"><input id="search" placeholder="Szukaj produktów..." data-placeholder="search"><button class="ghost" id="clearSearch" data-i18n="clear">Wyczyść</button><select id="sortProducts" aria-label="Sortuj produkty"><option value="featured">Polecane</option><option value="price-asc">Cena: rosnąco</option><option value="price-desc">Cena: malejąco</option></select></div><div class="categories filters"><button class="filter active" data-category="Wszystkie">Wszystkie</button><button class="filter" data-category="Kurtki">Kurtki</button><button class="filter" data-category="Bluzy">Bluzy</button><button class="filter" data-category="Obuwie">Obuwie</button><button class="filter" data-category="Koszulki">Koszulki</button></div><div class="catalog-summary"><p class="catalog-note">Kolekcja demonstracyjna — ceny i dostępność wymagają potwierdzenia przed sprzedażą.</p><span id="productCount" aria-live="polite">8 produktów</span></div><div class="grid" id="products"></div></section>
 <section class="benefits" id="about"><div class="wrap"><div class="benefit-grid"><div class="benefit"><b data-i18n="quality">Jakość ma znaczenie</b><span data-i18n="qualitySub">Wyselekcjonowane produkty i przejrzyste informacje.</span></div><div class="benefit"><b data-i18n="delivery">Wygodne zakupy</b><span data-i18n="deliverySub">Prosty proces zamówienia na każdym urządzeniu.</span></div><div class="benefit"><b data-i18n="support">Jesteśmy do dyspozycji</b><span data-i18n="supportSub">Skontaktuj się z nami — chętnie pomożemy.</span></div></div></div></section>
 <section class="story" id="historia"><p class="story-disclaimer">Historia poniżej jest koncepcją narracji marki i wymaga potwierdzenia faktów przed publikacją jako rzeczywista historia firmy.</p>
