@@ -742,28 +742,67 @@ document.getElementById('exportOrders').onclick=()=>{
 })();
 
 </script>
-<!-- Logo alignment fix: place the transparent mark inside the monitor screen on both views -->
+<!-- Logo dopasowane do rzeczywistego ekranu monitora na obu widokach -->
 <style>
-/* Na ekranie komputera zakrywamy stary napis czernią ekranu i kładziemy nasze przezroczyste logo. */
+/* Ekran powitalny: logo tylko na powierzchni monitora po lewej stronie zdjęcia. */
 #introSplash .intro-monitor-brand{
-  left:25%!important; top:34%!important; width:63%!important; height:8%!important;
-  padding:0!important; background:#080808!important; border:0!important;
-  border-radius:0!important; box-shadow:none!important; overflow:hidden!important;
+  position:absolute!important;
+  left:12%!important;
+  top:25%!important;
+  width:25%!important;
+  height:42%!important;
+  padding:4px!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#080808!important;
+  border:0!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
   transform:none!important;
+  z-index:6!important;
 }
 #introSplash .intro-monitor-brand img{
-  display:block!important; width:100%!important; height:100%!important;
-  object-fit:contain!important; object-position:center!important; filter:none!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  filter:none!important;
 }
+/* Strona główna: monitor znajduje się przy lewej krawędzi grafiki historii. */
 .brand-history-image .monitor-brand{
-  left:25%!important; top:34%!important; width:63%!important; height:8%!important;
-  padding:0!important; background:#080808!important; border:0!important;
-  border-radius:0!important; box-shadow:none!important; overflow:hidden!important;
+  position:absolute!important;
+  left:.5%!important;
+  top:25.5%!important;
+  width:31%!important;
+  height:35%!important;
+  padding:4px!important;
+  box-sizing:border-box!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  background:#080808!important;
+  border:0!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+  overflow:hidden!important;
   transform:none!important;
+  z-index:6!important;
 }
 .brand-history-image .monitor-brand img{
-  display:block!important; width:100%!important; height:100%!important;
-  object-fit:contain!important; object-position:center!important; filter:none!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  filter:none!important;
+}
+@media(max-width:600px){
+  #introSplash .intro-monitor-brand{left:12%!important;top:25%!important;width:25%!important;height:42%!important}
+  .brand-history-image .monitor-brand{left:.5%!important;top:25.5%!important;width:31%!important;height:35%!important}
 }
 </style>
 
