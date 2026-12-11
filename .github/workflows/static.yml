@@ -1,4 +1,4 @@
-# Deploy static content to GitHub Pages
+# Deploy an explicit public-site allowlist to GitHub Pages
 name: Deploy static content to Pages
 
 on:
@@ -23,10 +23,23 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Assemble public site allowlist
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          cp index.html _site/
+          cp -R produkty _site/produkty
+          cp logo-naj-euszki-2026.png historia-2001.png _site/
+          cp robots.txt sitemap.xml _site/
+          test -s _site/index.html
+          test -d _site/produkty
+          test -s _site/logo-naj-euszki-2026.png
+          test -s _site/historia-2001.png
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
   deploy:
     needs: build
