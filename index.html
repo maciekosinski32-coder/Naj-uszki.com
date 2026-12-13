@@ -552,13 +552,7 @@ body.intro-open{overflow:hidden}
  <div class="panel-head"><h2>Złóż zamówienie</h2><button class="close" id="closeOrder" type="button">×</button></div>
  <p class="notice">Uzupełnij dane do przykładowego zamówienia. To nadal wersja demonstracyjna.</p>
  <form id="orderForm">
-  <label for="orderName">Imię i nazwisko</label><input id="orderName" required autocomplete="name" placeholder="Jan Kowalski">
-  <label for="orderEmail">Adres e-mail</label><input id="orderEmail" type="email" required autocomplete="email" placeholder="adres@email.com">
-  <label for="orderPhone">Telefon</label><input id="orderPhone" type="tel" required autocomplete="tel" placeholder="+48 000 000 000">
-  <label for="orderStreet">Ulica i numer</label><input id="orderStreet" required autocomplete="street-address" placeholder="Ulica 1/2">
-  <div class="order-two"><div><label for="orderZip">Kod pocztowy</label><input id="orderZip" required autocomplete="postal-code" placeholder="00-000"></div><div><label for="orderCity">Miasto</label><input id="orderCity" required autocomplete="address-level2" placeholder="Miasto"></div></div>
-  <label for="orderDelivery">Sposób dostawy</label><select id="orderDelivery"><option>Kurier</option><option>Paczkomat – do skonfigurowania</option></select>
-  <label for="orderNotes">Uwagi do zamówienia (opcjonalnie)</label><textarea id="orderNotes" rows="2" placeholder="Dodatkowe informacje"></textarea>
+  <p class="notice">Ten demonstrator nie zbiera danych osobowych. Nie wpisuj prawdziwych danych — zamówienie zawiera wyłącznie przykładowe produkty i sumę koszyka.</p>
   <div id="orderSummary" class="order-summary"></div>
   <button class="solid" type="submit" style="width:100%">Zapisz zamówienie demonstracyjne</button>
  </form><p id="orderMessage" class="notice"></p>
@@ -659,7 +653,7 @@ function loadProfile(){try{const d=JSON.parse(localStorage.getItem('naj-profile'
 function saveProfile(){const d={};profileKeys.forEach(k=>d[k]=document.getElementById(k).value.trim());localStorage.setItem('naj-profile',JSON.stringify(d));document.getElementById('profileMessage').textContent='Dane zapisane na tym urządzeniu.';}
 document.getElementById('saveProfile').addEventListener('click',saveProfile);loadProfile();
 function escapeHtml(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
-function renderDemoOrders(){const box=document.getElementById('orderHistory');let orders=[];try{orders=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(e){}box.innerHTML=orders.length?'<p class="notice">Ostatnie zamówienia zapisane na tym urządzeniu:</p>'+orders.map(o=>`<div class="order-demo"><b>${escapeHtml(o.number)}</b> · ${escapeHtml(o.date)}<br>${escapeHtml(o.items)} · <strong>${escapeHtml(o.total)}</strong><br>Status: ${escapeHtml(o.status)}</div>`).join(''):'<div class="order-demo">Nie masz jeszcze zamówień. Zamówienia demonstracyjne pojawią się tutaj po wypełnieniu formularza.</div>';}
+function renderDemoOrders(){const box=document.getElementById('orderHistory');const orders=getDemoOrders();box.innerHTML=orders.length?'<p class="notice">Ostatnie zamówienia zapisane na tym urządzeniu:</p>'+orders.map(o=>`<div class="order-demo"><b>${escapeHtml(o.number)}</b> · ${escapeHtml(o.date)}<br>${escapeHtml(o.items)} · <strong>${escapeHtml(o.total)}</strong><br>Status: ${escapeHtml(o.status)}</div>`).join(''):'<div class="order-demo">Nie masz jeszcze zamówień. Zamówienia demonstracyjne pojawią się tutaj po wypełnieniu formularza.</div>';}
 renderDemoOrders();
 
 function renderAdmin(){
@@ -672,7 +666,17 @@ function renderAdmin(){
  };
  renderAdminStats();
 }
-function getDemoOrders(){try{return JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(e){return []}}
+function getDemoOrders(){
+ try{
+  const stored=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]');
+  if(!Array.isArray(stored))return [];
+  const safe=stored.filter(o=>o&&typeof o==='object').map(o=>{const {customer,...order}=o;return order});
+  if(safe.length!==stored.length||stored.some(o=>o&&Object.hasOwn(o,'customer'))){
+   localStorage.setItem('naj-demo-orders',JSON.stringify(safe));
+  }
+  return safe;
+ }catch(e){return []}
+}
 function renderAdminStats(){
  const orders=getDemoOrders(),total=orders.reduce((n,o)=>n+Number(String(o.total||'0').replace(',','.').replace(/[^\d.]/g,'')),0);
  const stock=products.reduce((n,p)=>n+Number(localStorage.getItem('naj-stock-'+p.id)??5),0);
@@ -732,8 +736,8 @@ document.getElementById('exportOrders').onclick=()=>{
    const items=cart.map(it=>{const p=products.find(x=>x.id===it.id);return {name:p.name.pl,size:it.size,color:it.color,price:p.price}});
    const subtotal=items.reduce((n,x)=>n+x.price,0);
    const total=subtotal;
-   let orders=[];try{orders=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(_){}
-   const order={number:'DEMO-'+Date.now().toString().slice(-8),date:new Date().toLocaleString('pl-PL'),items:items.map(x=>x.name+' ('+x.size+')').join(', '),total:total.toFixed(2).replace('.',',')+' zł',subtotal:subtotal.toFixed(2).replace('.',',')+' zł',discount:'0,00 zł',status:'Zapisane lokalnie — demo',customer:{name:document.getElementById("orderName").value,email:document.getElementById("orderEmail").value,phone:document.getElementById("orderPhone").value,street:document.getElementById("orderStreet").value,zip:document.getElementById("orderZip").value,city:document.getElementById("orderCity").value,delivery:document.getElementById("orderDelivery").value,notes:document.getElementById("orderNotes").value}};
+   const orders=getDemoOrders();
+   const order={number:'DEMO-'+Date.now().toString().slice(-8),date:new Date().toLocaleString('pl-PL'),items:items.map(x=>x.name+' ('+x.size+')').join(', '),total:total.toFixed(2).replace('.',',')+' zł',subtotal:subtotal.toFixed(2).replace('.',',')+' zł',discount:'0,00 zł',status:'Zapisane lokalnie — demo'};
    orders.unshift(order);localStorage.setItem('naj-demo-orders',JSON.stringify(orders));
    
    cart=[];renderCart();form.reset();msg.textContent='Zamówienie demonstracyjne zapisane na tym urządzeniu. Nie zostało wysłane do sprzedawcy ani opłacone.';
