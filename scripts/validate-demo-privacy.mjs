@@ -3,6 +3,8 @@ import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
 assert.match(html, /Ten demonstrator nie zbiera danych osobowych/);
+assert.match(html, /Logowanie i profil nie są aktywne/);
+assert.doesNotMatch(html, /Profil i historia zamówień w tej wersji są przechowywane lokalnie/);
 for (const id of ["orderName", "orderEmail", "orderPhone", "orderStreet", "orderZip", "orderCity", "orderNotes", "profileName", "profilePhone", "profileStreet", "profileZip", "profileCity", "saveProfile"]) {
   assert.ok(!html.includes('id="' + id + '"') && !html.includes("id='" + id + "'"), "Demo must not collect personal field: " + id);
 }
