@@ -2,7 +2,12 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 
 const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-assert.match(html, /Ten demonstrator nie zbiera danych osobowych/);
+assert.match(html, /Zamówienie demonstracyjne nie wymaga danych kontaktowych ani adresowych/);
+assert.match(html, /Oddzielny formularz konta może przekazywać e-mail i hasło do Supabase po skonfigurowaniu tej usługi/);
+const orderForm = html.match(/<form id="orderForm">([\\s\\S]*?)<\\/form>/)?.[1];
+assert.ok(orderForm, "Demo order form must exist");
+assert.doesNotMatch(orderForm, /type=["'](?:email|tel)["']/i, "Demo order form must not request contact details");
+assert.doesNotMatch(orderForm, /name=["'](?:customer|email|phone|address)/i, "Demo order form must not collect customer fields");
 assert.match(html, /Logowanie i profil nie są aktywne/);
 assert.doesNotMatch(html, /Profil i historia zamówień w tej wersji są przechowywane lokalnie/);
 for (const id of ["orderName", "orderEmail", "orderPhone", "orderStreet", "orderZip", "orderCity", "orderNotes", "profileName", "profilePhone", "profileStreet", "profileZip", "profileCity", "saveProfile"]) {
