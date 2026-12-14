@@ -77,3 +77,32 @@ Draft PR #3: https://github.com/maciekosinski32-coder/Naj-uszki.com/pull/3.
 ## Status
 
 Research/documentation only. No external commerce code, dependency, payment provider, customer data or asset has been integrated. No live checkout or order processing has been verified.
+
+
+## Spree 6.1 shipping and InPost findings
+
+### What Spree provides out of the box
+- Spree 6.1.0 includes the optional `spree_easypost` provider. Its MIT gemspec requires Ruby >= 3.2 and the EasyPost Ruby SDK ~> 7.0; it is version-aligned with `spree_core`.
+- The official EasyPost integration handles live checkout rates, buying/refunding labels, customs declarations and tracking updates by signed webhook. It is an address-delivery provider and is not, by itself, the InPost Paczkomat pickup-point selector.
+- EasyPost's carrier guide was searched for the literal carrier name `InPost`; no matching entry was found. This is not proof that no private/negotiated integration exists, but there is no verified public basis here to promise InPost-through-EasyPost support.
+- Spree 6.1 has a separate `pickup_point` fulfillment type and API endpoints for nearby pickup points. Its official fulfillment docs explicitly state that Spree ships no third-party pickup-point provider: an extension must register one. The provider returns a point option that is validated and frozen into the fulfillment.
+
+### Direct InPost route
+- InPost's current developer portal describes Geowidget as an embeddable map/selector for pickup points; it can return a chosen point into an external checkout. The current global portal says the global Geowidget should be implemented with Global APIs, not deprecated domestic parcel-creation APIs.
+- InPost's Polish business integration page describes ShipX as the route for integrating a shop with courier and Paczkomat services; it exposes access credentials and supports shipment creation, labels, service/rate information and tracking/status data.
+- The likely architecture for Naj-uszki is a first-party Spree extension, not an old Spree plugin: (1) a pickup-point provider backed by InPost Geowidget / the supported pickup-points API; (2) a fulfillment provider for parcel creation, label retrieval, cancellation/refund lifecycle and tracking webhooks; (3) a rate provider only if live ShipX rate quotation is required at checkout. Keep tokens server-side, validate the selected external point again on the backend, persist only the required pickup-point snapshot on the fulfillment, and verify webhook authenticity and idempotency.
+- Do not silently substitute a generic courier flat-rate for Paczkomat delivery. Model it as a distinct `pickup_point` method and persist the selected point identifier and address snapshot with the order.
+
+### Legacy InPost repositories rejected
+- Search results include `alucardo/spree_inpost_integration` and forks. The inspected canonical gemspec declares `spree_core ~> 3.0.1`, Ruby >= 2.0; other forks declare Spree 3.4 or 3.7. These are not Spree 6.1-compatible.
+- The inspected README is minimal and includes test-account credentials in public text. Do not reuse those credentials; assume they are public test-only credentials and not suitable for merchant production access.
+- The inspected LICENSE carries an unresolved placeholder copyright holder (`[name of plugin creator]`). Treat the ownership/attribution as unresolved and seek upstream clarification before copying or adapting substantial code.
+- Decision: do not install or copy these repositories. Use the Spree 6.1 provider contracts and current InPost developer APIs to build a clean adapter only after sandbox tests and legal review.
+
+### Validation gates before any shipping launch
+1. Confirm the InPost business account, ShipX access, applicable contract/pricing and production token.
+2. Validate a selected locker against the provider server-side; reject unknown, closed or unsupported point types.
+3. Test quote/checkout, parcel create, label download, cancellation, refund eligibility, pickup-point changes, duplicate and out-of-order webhooks, tracking states, and API outage behavior.
+4. Verify the store handles address delivery and pickup-point delivery distinctly in the cart, order confirmation, packing workflow, returns and customer emails.
+5. Keep real customer addresses and tokens out of logs, fixtures, demo storage and public repositories.
+
