@@ -29,6 +29,14 @@ This means the immediate gap is not another frontend component library: it is a 
 - Scope: storefront, variants, cart, checkout and customer flows backed by a separate Spree Commerce server. It is not a drop-in backend for the current static HTML.
 - Recommendation: strongest full-commerce candidate if Naj-uszki is to become a transactional multi-product shop and the project accepts operating a Spree backend. This is a substantial architecture/hosting migration, not a drop-in library. Before adoption, verify current payment integrations and provider availability in Poland, delivery/shipping integrations, VAT/invoicing, returns, GDPR/cookies, stock administration and total operating cost.
 
+## Related privacy hardening already in progress
+
+The repository also has a separate draft PR #3: https://github.com/maciekosinski32-coder/Naj-uszki.com/pull/3. Its stated scope removes personal name/email/phone/address fields from the demo order flow, removes legacy customer objects from local demo records, adds a privacy regression check, and prevents Pages deployment on pull_request events. GitHub Actions run 49335363260 for head d8814dd1a2ed3dd873897b3eff700ca1efe90046 completed successfully: build and `Validate demo order privacy` passed; the deploy job was skipped as intended. PR #3 remains open and draft, so this fix is not yet merged or live.
+
+## Spree platform notes (current docs/release check)
+
+Spree's official changelog lists 6.0.7 dated 2026-11-27 and 6.0.6 dated 2026-11-23; the 6.0.6 release added first-party Adyen support, and 6.0.7 added Avalara AvaTax tax support and checkout/payment fixes. The official quickstart still requires explicit payment-method, tax and shipping-method configuration. Payment-provider availability is therefore not automatic merely by adopting the storefront; provider accounts, installed extensions, tax settings and shipping zones/calculators must be configured and tested for the Polish business setup.
+
 ## Recommended sequence
 
 1. Decide whether Naj-uszki is a catalog/lead-generation page or a transactional shop.
