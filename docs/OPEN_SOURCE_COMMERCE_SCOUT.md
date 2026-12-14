@@ -2,50 +2,78 @@
 
 ## Current project baseline
 
-The repository currently contains a single static HTML storefront (`index.html`) and a minimal README. The page has a catalog, client-side filters, favorites, a cart drawer, account/profile UI, a local admin-style demo and a demo checkout form.
+The repository currently contains a static HTML storefront (`index.html`) plus product pages, planning notes and a WooCommerce theme draft. The main storefront has a catalog, client-side filters, favorites, a cart drawer, account UI, a local admin-style demo and a demo checkout form.
 
-Important behavior verified in the current HTML/JavaScript:
-- Checkout is explicitly demo-only: it writes orders to browser `localStorage`, clears the cart, and displays a message that the order was not sent to the seller or paid.
+Important behavior verified in the inspected implementation:
+- Checkout is demo-only: it writes orders to browser `localStorage`, clears the cart, and displays a message that the order was not sent to the seller or paid.
 - Order history and admin statistics are local demo data, not a server-side order database or secure admin system.
-- Account synchronization is disabled until Supabase URL/key placeholders are configured; local profile fields remain on the device.
+- Supabase URL/key are placeholders. Account sync is inactive until a real project is configured.
 - The current product/catalog state and demo stock/prices are browser-side. They are not authoritative inventory or pricing.
-- No real payment gateway, backend order API, fulfillment integration or verified customer database was found in the inspected implementation.
+- No live payment gateway, backend order API, fulfillment integration or verified customer database is active.
 
-This means the immediate gap is not another frontend component library: it is a verified commerce backend and an operational order/payment workflow. Do not present the current demo checkout as a live store checkout.
+Do not present the current demo checkout as live order processing. The immediate gap is a verified commerce backend and an operational order/payment workflow, not another frontend component library.
 
 ## Candidates
 
 ### thefrontkit/nextjs-ecommerce-starter
 - Upstream: https://github.com/thefrontkit/nextjs-ecommerce-starter
-- Code license: MIT; verified root LICENSE and package.json.
+- Code license: MIT; verified root LICENSE and package.json in the prior scout.
 - Stack: Next.js 16, React 19, TypeScript, Tailwind CSS 4, shadcn/Base UI.
-- Scope: storefront catalog, product listing/filtering, product details and cart. Upstream description explicitly says checkout, customer accounts, admin panel and backend are not included in the free storefront.
+- Scope: storefront catalog, product listing/filtering, product details and cart. Upstream description says checkout, customer accounts, admin panel and backend are not included in the free storefront.
 - Recommendation: useful only if the project is intentionally migrated from static HTML to Next.js. It does not solve payments/orders by itself. Review external image asset licenses and replace demo imagery before launch.
 
-### spree/storefront
-- Upstream: https://github.com/spree/storefront
-- Code license: MIT; verified root LICENSE and package.json.
-- Stack: Next.js 16, React 19, Spree Commerce 6 Store API, TypeScript SDK.
-- Scope: storefront, variants, cart, checkout and customer flows backed by a separate Spree Commerce server. It is not a drop-in backend for the current static HTML.
-- Recommendation: strongest full-commerce candidate if Naj-uszki is to become a transactional multi-product shop and the project accepts operating a Spree backend. This is a substantial architecture/hosting migration, not a drop-in library. Before adoption, verify current payment integrations and provider availability in Poland, delivery/shipping integrations, VAT/invoicing, returns, GDPR/cookies, stock administration and total operating cost.
+### spree/storefront + spree/spree
+- Storefront upstream: https://github.com/spree/storefront
+- Backend upstream: https://github.com/spree/spree
+- Storefront code license: MIT; backend/core license: BSD 3-Clause. These are separate license scopes.
+- Storefront: Next.js 16, React 19, TypeScript and Spree Store API; includes catalog, variants, cart, checkout and customer flows, but requires a separate Spree backend.
+- Backend: Spree 6.1.0 is the latest release verified in the official changelog at this research date (released 2026-12-11). It provides a full commerce backend, admin, Store API, payment sessions, markets, order management, stock and fulfillment capabilities.
+- Recommendation: strongest full-commerce candidate if Naj-uszki is to become a transactional multi-product shop and the project accepts a separately operated backend. This is a substantial migration, not a drop-in library. The official scaffold expects Node.js 24+ and Docker; the Next.js storefront can also run separately against an existing Spree 6 backend.
 
-## Related privacy hardening already in progress
+## Spree 6.1 payment-provider findings
 
-The repository also has a separate draft PR #3: https://github.com/maciekosinski32-coder/Naj-uszki.com/pull/3. Its stated scope removes personal name/email/phone/address fields from the demo order flow, removes legacy customer objects from local demo records, adds a privacy regression check, and prevents Pages deployment on pull_request events. GitHub Actions run 49335363260 for head d8814dd1a2ed3dd873897b3eff700ca1efe90046 completed successfully: build and `Validate demo order privacy` passed; the deploy job was skipped as intended. PR #3 remains open and draft, so this fix is not yet merged or live.
+### Important version correction
+The standalone repository `spree/spree_stripe` explicitly states that it contains the Spree 5 version. The Spree 6 provider moved into the `spree/spree` monorepo under `spree/providers/stripe`. Do not install the older standalone branch into a Spree 6 application without an explicit compatibility check.
 
-## Spree platform notes (current docs/release check)
+### Stripe
+- Spree 6 provider code: https://github.com/spree/spree/tree/main/spree/providers/stripe
+- The monorepo README explicitly lists Przelewy24, bank transfers, cards, Apple Pay and Google Pay. The provider gemspec declares MIT and uses the same Spree version as `spree_core`.
+- Stripe advertises both Przelewy24 and BLIK for customers in Poland. Its public method pages show P24 presentment in PLN/EUR and BLIK in PLN.
+- **Critical P24 merchant eligibility change:** Stripe's P24 onboarding guidance says that for applications on or after 2026-08-06, sole traders, individuals and equivalent entity types are not supported. The business must be established in the EEA or Switzerland, be merchant of record, and have a public website with product/pricing information, legal business details and refund/privacy policy links. P24 activation is subject to review and is not guaranteed. Check the actual seller's legal entity before designing checkout around P24.
+- The Spree 6 Stripe provider README explicitly names P24 but does not explicitly name BLIK. Therefore Stripe BLIK availability at platform level must not be confused with verified BLIK rendering in this specific Spree checkout; test the payment-session flow in sandbox before promising it.
 
-Spree's official changelog lists 6.0.7 dated 2026-11-27 and 6.0.6 dated 2026-11-23; the 6.0.6 release added first-party Adyen support, and 6.0.7 added Avalara AvaTax tax support and checkout/payment fixes. The official quickstart still requires explicit payment-method, tax and shipping-method configuration. Payment-provider availability is therefore not automatic merely by adopting the storefront; provider accounts, installed extensions, tax settings and shipping zones/calculators must be configured and tested for the Polish business setup.
+### Adyen
+- Spree 6 provider code: https://github.com/spree/spree/tree/main/spree/providers/adyen
+- The provider uses Adyen Sessions/Drop-in and Spree's payment-session API. Its gemspec declares MIT and requires Ruby >= 3.3.
+- Adyen's online BLIK documentation confirms Poland (PL) and PLN; its Customer Area documentation lists BLIK as directly configurable without a local-entity requirement. Adyen also lists Polish online banking.
+- This is a promising route for a Polish BLIK checkout, but do not assume that every local method is visible in the Spree storefront by default. Verify merchant-account enablement, the Adyen Drop-in method list, sandbox authorization, webhooks, refunds and failure paths before release.
+
+### Legacy Przelewy24 gems
+- Repositories found include https://github.com/goodylabs/spree_przelewy24 and forks such as https://github.com/btolarz/spree_przelewy24.
+- Their README describes compatibility as Spree >= 1.0 and references 2011–2012-era code and setup. The legacy BSD-style license is not an indicator of Spree 6 compatibility.
+- Do not install these extensions directly into Spree 6. Prefer the maintained Spree 6 Stripe provider if the merchant is eligible for P24, or build/commission a current adapter against Spree's Payment Provider SDK only after validating provider terms and webhook behavior.
+
+## Related privacy hardening in progress
+
+Draft PR #3: https://github.com/maciekosinski32-coder/Naj-uszki.com/pull/3.
+- Removes personal name/email/phone/address fields from the demo order flow and deactivates the local profile capture.
+- Removes legacy `customer` objects from local demo orders when they are read.
+- The privacy test now executes the actual sanitization function with mocked `localStorage`, verifies that old personal data is removed and persisted, verifies safe order fields remain, and fails closed on malformed/non-array storage.
+- GitHub Actions run 49403934678 for head `96f973fb71ce2e0f3f7d678ed6aff505969849cb` completed successfully. Log output: `Demo order privacy QA: static checks and runtime sanitization passed.`
+- Workflow permissions were narrowed: the build job has contents/pages read only; Pages write and OIDC token permissions are limited to the deploy job. On this PR the deploy job was skipped, as intended.
+- PR #3 remains open and Draft. No merge or production deployment has occurred; the change is not live on `main`.
 
 ## Recommended sequence
 
 1. Decide whether Naj-uszki is a catalog/lead-generation page or a transactional shop.
 2. If transactional, define product variants/SKUs, stock rules, delivery methods, returns, payment methods, invoices/VAT, customer accounts, order notifications and admin roles.
-3. Prototype Spree in a separate branch/environment; do not replace the live static page until end-to-end order/payment/refund/shipping tests pass.
-4. Keep secrets server-side; never put payment keys or backend credentials in HTML or client bundles.
-5. Verify all images, fonts, product descriptions, brand assets, and data rights independently of the code license.
-6. Remove or clearly label local-only demo account, stock, price, order history and admin features before any public transactional launch.
+3. Before choosing P24, confirm the legal form of the entity that will actually sell and receive the money. For P24 onboarded after 2026-08-06, sole traders/individuals are excluded by Stripe's stated requirements.
+4. Prototype Spree 6.1 in a separate branch/environment; test the exact selected Polish payment methods in provider sandbox, including successful/failed payments, duplicate webhooks, delayed confirmation, refunds and order-state reconciliation.
+5. Verify delivery providers, VAT/invoicing, returns, GDPR/cookies, stock administration and total hosting/maintenance cost.
+6. Keep secret keys server-side; never put payment keys or backend credentials in HTML or client bundles.
+7. Verify all images, fonts, product descriptions, brand assets, and data rights independently of the code license.
+8. Remove or clearly label local-only demo account, stock, price, order history and admin features before any public transactional launch.
 
 ## Status
 
-Research/documentation only. No external code, dependency, payment provider, customer data, or asset has been integrated. No live checkout or order processing has been verified.
+Research/documentation only. No external commerce code, dependency, payment provider, customer data or asset has been integrated. No live checkout or order processing has been verified.
