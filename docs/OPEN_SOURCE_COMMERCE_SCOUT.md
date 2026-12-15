@@ -106,3 +106,41 @@ Research/documentation only. No external commerce code, dependency, payment prov
 4. Verify the store handles address delivery and pickup-point delivery distinctly in the cart, order confirmation, packing workflow, returns and customer emails.
 5. Keep real customer addresses and tokens out of logs, fixtures, demo storage and public repositories.
 
+
+## Competitor capability review — 2026-12-15
+
+### Current commerce UX evidence
+
+Official Shopify's 2026 beauty-commerce review highlights product-page transparency, ingredient details, clear returns/refunds, search and filters, genuine reviews/UGC, educational content, bundles and loyalty as recurring patterns:
+- https://www.shopify.com/enterprise/blog/best-beauty-ecommerce-sites
+
+Current Shopify App Store product-finder listings demonstrate a more specific pattern than a generic quiz: conditional questions, ranked product matches, explanations of which answers each product satisfies, side-by-side comparison and add-to-cart actions:
+- https://apps.shopify.com/c108-product-finder
+- https://apps.shopify.com/lantern-ai-quiz-builder
+
+These are vendor/app-store capability claims, not independent evidence that a quiz will improve this store's conversion rate. Some implementations capture email/phone or require paid plans; those behaviours are not appropriate for the current privacy and cost constraints.
+
+### Verified gap in the current Naj-uszki storefront
+
+Inspection of main at 8f680c04638313e3c95b96c1a3c7d532e5dd494f found:
+- The visible storefront currently defines six client-side product concepts in its products array.
+- Their current prices are 0; the cards are not an authoritative live catalog.
+- The separate 50-row CSV is a product-planning/import template, not proof of stock, supplier authorization, product authenticity, or available variants.
+- Existing category buttons, text search, sorting and favorites already cover basic discovery. A product-finder quiz would be a new interaction, but it would currently recommend from an incomplete concept catalog.
+
+### Decision: defer quiz implementation; accept the pattern for a later release
+
+Do not add an interactive product quiz or recommendation scoring to the public storefront yet. With six concept products, zero prices and unverified supplier/brand rights, recommendations could imply real availability or suitability that has not been established. A recommendation quiz also should not collect contact details or infer health/skin conditions.
+
+Revisit after a real, rights-cleared catalog is approved. At that point, implement a privacy-minimal, client-side finder with:
+1. Category/use-case selection based only on verified product attributes.
+2. Optional style/fit preferences only where the product data supports them.
+3. Transparent match reasons and explicit why-this-item explanations.
+4. Side-by-side comparison and links to product details.
+5. No email, phone, address, selfie, health data, or persistent answer storage.
+6. No medical/diagnostic claims and no recommendation of unavailable or unverified SKUs.
+7. Regression tests proving that answers remain local/in-memory and do not enter localStorage, analytics or network requests.
+
+### Immediate priority remains privacy and catalog truth
+
+PR #3 is the highest-priority safe product change because it removes unnecessary personal-data collection from a non-transactional demo. Keep it separate from feature additions and do not merge or deploy without the repository owner's release approval. A live catalog, pricing, supplier provenance, image/content rights, returns and fulfillment must be verified before any conversion feature is allowed to imply that products can be purchased.
