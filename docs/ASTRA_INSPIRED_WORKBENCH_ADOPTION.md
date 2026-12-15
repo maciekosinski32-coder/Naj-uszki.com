@@ -64,3 +64,17 @@ Przenosić ogólne wzorce audytu, wersjonowania, deduplikacji, świeżości i ro
 - brak automatycznych działań transakcyjnych bez autoryzacji;
 - brak danych klienta w demonstratorach i logach ogólnych;
 - historyczne ceny i stany mają znacznik czasu oraz źródło.
+
+
+## Wspólny Workbench runtime — doprecyzowanie integracji
+
+To profil adopcji, a nie deklaracja, że sklep jest już podłączony do runtime Workbench.
+
+- Dane dostawcy, SKU, ceny, dostępności, autentyczności i opisów powinny mieć osobne Evidence references ze źródłem i czasem weryfikacji.
+- Masowa zmiana katalogu wymaga Proof Bundle z diffem, testami walidacji, preview i dowodem przetestowanego rollbacku.
+- Łańcuch ReplayEvent powinien chronić historię zmian katalogu i źródeł; head hash zapisujemy poza zwykłym katalogiem produktów.
+- Mission Ledger może koordynować batchowe importy i re-weryfikację dostawców, lecz finalny zapis rewizji musi być atomowy w magazynie transakcyjnym.
+- Scenariusze marżowe nie publikują cen i nie wykonują operacji zamówień/płatności. Dane klientów pozostają poza transferem wzorców.
+
+### Bramka wdrożenia
+Najpierw shadow import z raportem różnic i bez publikacji. Potem audyt pochodzenia produktów i próbny rollback. Zewnętrzne działania handlowe pozostają draft-first i wymagają autoryzacji.
