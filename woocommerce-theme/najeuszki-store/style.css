@@ -62,3 +62,5 @@ input,select,textarea{max-width:100%;padding:11px;border:1px solid var(--ne-bord
 .woocommerce ul.products::before,.woocommerce ul.products::after{display:none!important}
 .woocommerce ul.products li.product{width:auto!important;float:none!important;margin:0!important}
 @media(max-width:760px){.ne-home-hero{min-height:570px;align-items:flex-end}.ne-home-copy{width:100%;padding:28px 22px;background:linear-gradient(0deg,#11100d 0%,#11100dcc 62%,transparent 100%)}.ne-home-art{width:100%;height:72%;background-position:center 35%;background-image:linear-gradient(0deg,#11100d 0%,transparent 75%)}.ne-category-grid{grid-template-columns:1fr}.ne-category-grid a{min-height:145px}.woocommerce ul.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}}
+
+.ne-ambassador-link{margin:12px 0 0;font-size:13px}.ne-ambassador-link a{color:var(--ne-gold);text-decoration:none;font-weight:800}.ne-ambassador-link a:hover,.ne-ambassador-link a:focus-visible{text-decoration:underline}
