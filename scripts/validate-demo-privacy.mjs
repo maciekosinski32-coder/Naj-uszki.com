@@ -1,0 +1,90 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import vm from "node:vm";
+
+const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+
+assert.match(html, /Zamówienie demonstracyjne nie wymaga danych kontaktowych ani adresowych/);
+assert.match(html, /Oddzielny formularz konta może przekazywać e-mail i hasło do Supabase po skonfigurowaniu tej usługi/);
+
+const orderFormStart = html.indexOf('<form id="orderForm">');
+const orderFormEnd = html.indexOf("</form>", orderFormStart);
+assert.ok(orderFormStart >= 0 && orderFormEnd > orderFormStart, "Demo order form must exist");
+const orderForm = html.slice(orderFormStart, orderFormEnd);
+assert.doesNotMatch(orderForm, /type=["'](?:email|tel)["']/i, "Demo order form must not request contact details");
+assert.doesNotMatch(orderForm, /name=["'](?:customer|email|phone|address)/i, "Demo order form must not collect customer fields");
+
+assert.match(html, /Logowanie i profil nie są aktywne/);
+assert.doesNotMatch(html, /Profil i historia zamówień w tej wersji są przechowywane lokalnie/);
+for (const id of [
+  "orderName", "orderEmail", "orderPhone", "orderStreet", "orderZip",
+  "orderCity", "orderNotes", "profileName", "profilePhone", "profileStreet",
+  "profileZip", "profileCity", "saveProfile",
+]) {
+  assert.ok(
+    !html.includes('id="' + id + '"') && !html.includes("id='" + id + "'"),
+    "Demo must not collect personal field: " + id,
+  );
+}
+assert.doesNotMatch(html, /customer\s*:/, "New demo orders must not persist customer details");
+assert.doesNotMatch(html, /localStorage\.setItem\(['"]naj-profile['"]/, "Demo must not persist personal profile data");
+assert.match(html, /localStorage\.removeItem\(['"]naj-profile['"]\)/, "Legacy local profile data must be removed");
+
+// Execute the actual browser-side sanitizer against mocked localStorage.
+// This catches regressions in behavior that a source-text-only assertion would miss.
+const sanitizerStart = html.indexOf("function getDemoOrders(){");
+const sanitizerEnd = html.indexOf("\nfunction renderAdminStats()", sanitizerStart);
+assert.ok(sanitizerStart >= 0 && sanitizerEnd > sanitizerStart, "Demo-order sanitizer must exist");
+const sanitizerSource = html.slice(sanitizerStart, sanitizerEnd).trim();
+
+function createStorage(initialValue) {
+  return {
+    value: initialValue,
+    writes: 0,
+    getItem(key) {
+      assert.equal(key, "naj-demo-orders");
+      return this.value;
+    },
+    setItem(key, value) {
+      assert.equal(key, "naj-demo-orders");
+      this.value = value;
+      this.writes += 1;
+    },
+  };
+}
+
+const legacyOrders = [
+  {
+    number: "DEMO-OLD",
+    items: "Bluza (L)",
+    total: "100,00 zł",
+    customer: { name: "Legacy User", email: "legacy@example.invalid", phone: "000000000" },
+  },
+  { number: "DEMO-CLEAN", items: "Buty (42)", total: "200,00 zł" },
+  null,
+  "invalid-row",
+];
+
+const storage = createStorage(JSON.stringify(legacyOrders));
+const getDemoOrders = vm.runInNewContext("(" + sanitizerSource + ")", { localStorage: storage });
+const cleanedOrders = JSON.parse(JSON.stringify(getDemoOrders()));
+
+assert.deepEqual(cleanedOrders, [
+  { number: "DEMO-OLD", items: "Bluza (L)", total: "100,00 zł" },
+  { number: "DEMO-CLEAN", items: "Buty (42)", total: "200,00 zł" },
+]);
+assert.deepEqual(JSON.parse(storage.value), cleanedOrders, "Sanitized legacy orders must be persisted");
+assert.equal(storage.writes, 1, "Legacy PII must trigger exactly one cleanup write");
+assert.ok(
+  !storage.value.includes("legacy@example.invalid") && !storage.value.includes("Legacy User"),
+  "Legacy customer data must be absent after cleanup",
+);
+
+// Invalid JSON and non-array storage must fail closed without throwing.
+for (const invalidValue of ["{not-json", JSON.stringify({ customer: { email: "x@example.invalid" } })]) {
+  const invalidStorage = createStorage(invalidValue);
+  const readOrders = vm.runInNewContext("(" + sanitizerSource + ")", { localStorage: invalidStorage });
+  assert.deepEqual(JSON.parse(JSON.stringify(readOrders())), []);
+}
+
+console.log("Demo order privacy QA: static checks and runtime sanitization passed.");
