@@ -1,0 +1,58 @@
+name: Static site and catalog quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: "40 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: naj-euszki-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static-quality:
+    name: HTML metadata, JSON-LD, sitemap, catalog and PHP syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run static-site validation
+        run: python scripts/validate_static_site.py
+
+      - name: Run validator regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Set up PHP for theme syntax checks
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+
+      - name: Lint WooCommerce theme PHP files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          mapfile -d '' php_files < <(find woocommerce-theme/najeuszki-store -type f -name '*.php' -print0)
+          if [ "${#php_files[@]}" -eq 0 ]; then
+            echo "No WooCommerce theme PHP files found."
+            exit 1
+          fi
+          for file in "${php_files[@]}"; do
+            php -l "$file"
+          done
