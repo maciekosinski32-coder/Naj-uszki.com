@@ -552,21 +552,15 @@ body.intro-open{overflow:hidden}
  <div class="panel-head"><h2>Złóż zamówienie</h2><button class="close" id="closeOrder" type="button">×</button></div>
  <p class="notice">Uzupełnij dane do przykładowego zamówienia. To nadal wersja demonstracyjna.</p>
  <form id="orderForm">
-  <label for="orderName">Imię i nazwisko</label><input id="orderName" required autocomplete="name" placeholder="Jan Kowalski">
-  <label for="orderEmail">Adres e-mail</label><input id="orderEmail" type="email" required autocomplete="email" placeholder="adres@email.com">
-  <label for="orderPhone">Telefon</label><input id="orderPhone" type="tel" required autocomplete="tel" placeholder="+48 000 000 000">
-  <label for="orderStreet">Ulica i numer</label><input id="orderStreet" required autocomplete="street-address" placeholder="Ulica 1/2">
-  <div class="order-two"><div><label for="orderZip">Kod pocztowy</label><input id="orderZip" required autocomplete="postal-code" placeholder="00-000"></div><div><label for="orderCity">Miasto</label><input id="orderCity" required autocomplete="address-level2" placeholder="Miasto"></div></div>
-  <label for="orderDelivery">Sposób dostawy</label><select id="orderDelivery"><option>Kurier</option><option>Paczkomat – do skonfigurowania</option></select>
-  <label for="orderNotes">Uwagi do zamówienia (opcjonalnie)</label><textarea id="orderNotes" rows="2" placeholder="Dodatkowe informacje"></textarea>
+  <p class="notice">Zamówienie demonstracyjne nie wymaga danych kontaktowych ani adresowych i nie jest wysyłane do sprzedawcy ani opłacane. Oddzielny formularz konta może przekazywać e-mail i hasło do Supabase po skonfigurowaniu tej usługi. Nie wpisuj prawdziwych danych w demonstratorze.</p>
   <div id="orderSummary" class="order-summary"></div>
   <button class="solid" type="submit" style="width:100%">Zapisz zamówienie demonstracyjne</button>
- </form><p id="orderMessage" class="notice"></p>
+ </form></form><p id="orderMessage" class="notice"></p>
 </div></div>
 
 <div class="detail-modal" id="detailModal"><div class="detail-card"><button class="detail-close" id="closeDetail" aria-label="Zamknij">×</button><div class="detail-image"><img id="detailImage" src="" alt=""></div><div class="detail-info"><span class="category-label" id="detailCategory"></span><h2 id="detailName"></h2><p id="detailDesc"></p><div class="detail-price" id="detailPrice"></div><label class="option-label" for="detailSize">Wybierz rozmiar</label><select id="detailSize"></select><span class="option-label">Kolor</span><div class="option-row" id="detailColors"></div><p class="notice">Warianty mają charakter demonstracyjny. Dostępność i stan magazynowy wymagają uzupełnienia.</p><button class="solid" id="detailAdd">Dodaj wybrany wariant do koszyka</button></div></div></div>
-<div class="modal" id="loginModal"><div class="modal-card"><div class="panel-head"><h2>Twoje konto</h2><button class="close" id="closeLogin">×</button></div><p id="accountStatus" class="notice">Zaloguj się lub utwórz konto. Ulubione będą synchronizowane między urządzeniami po podłączeniu bazy danych.</p><div class="signup-bonus"><b>Rejestracja konta</b><span>Logowanie i synchronizacja ulubionych będą dostępne po skonfigurowaniu bezpiecznej bazy danych.</span></div><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" placeholder="adres@email.com"><label for="accountPassword">Hasło</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="Minimum 8 znaków"><button class="solid" id="signInBtn" style="width:100%;margin:8px 0">Zaloguj się</button><button class="ghost" id="signUpBtn" style="width:100%">Utwórz konto</button><button class="ghost" id="signOutBtn" style="width:100%;display:none;margin-top:8px">Wyloguj</button><p class="notice" id="authMessage">Logowanie i rejestracja wymagają podłączenia Supabase. Profil i historia zamówień w tej wersji są przechowywane lokalnie na tym urządzeniu.</p>
-<div class="account-extra"><h3>Mój profil</h3><div class="profile-grid"><label>Imię i nazwisko<input id="profileName" autocomplete="name" placeholder="Jan Kowalski"></label><label>Telefon<input id="profilePhone" autocomplete="tel" placeholder="+48 000 000 000"></label><label>Ulica i numer<input id="profileStreet" autocomplete="street-address" placeholder="Ulica i numer"></label><label>Kod pocztowy<input id="profileZip" autocomplete="postal-code" placeholder="00-000"></label><label>Miasto<input id="profileCity" autocomplete="address-level2" placeholder="Miasto"></label></div><button class="solid" id="saveProfile" type="button">Zapisz dane profilu</button><p class="notice" id="profileMessage"></p><h3>Moje zamówienia</h3><div id="orderHistory" class="notice">Nie masz jeszcze zamówień demonstracyjnych.</div></div>
+<div class="modal" id="loginModal"><div class="modal-card"><div class="panel-head"><h2>Twoje konto</h2><button class="close" id="closeLogin">×</button></div><p id="accountStatus" class="notice">Zaloguj się lub utwórz konto. Ulubione będą synchronizowane między urządzeniami po podłączeniu bazy danych.</p><div class="signup-bonus"><b>Rejestracja konta</b><span>Logowanie i synchronizacja ulubionych będą dostępne po skonfigurowaniu bezpiecznej bazy danych.</span></div><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" placeholder="adres@email.com"><label for="accountPassword">Hasło</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="Minimum 8 znaków"><button class="solid" id="signInBtn" style="width:100%;margin:8px 0">Zaloguj się</button><button class="ghost" id="signUpBtn" style="width:100%">Utwórz konto</button><button class="ghost" id="signOutBtn" style="width:100%;display:none;margin-top:8px">Wyloguj</button><p class="notice" id="authMessage">Logowanie i profil nie są aktywne. Historia zamówień zawiera wyłącznie dane demonstracyjne zapisane lokalnie; nie wpisuj prawdziwych danych.</p>
+<div class="account-extra"><p class="notice">Profil i logowanie nie są aktywne w wersji demonstracyjnej. Nie wpisuj ani nie zapisuj prawdziwych danych osobowych.</p><h3>Moje zamówienia demonstracyjne</h3><div id="orderHistory" class="notice">Nie masz jeszcze zamówień demonstracyjnych.</div></div>
 </div></div>
 <div class="modal" id="adminModal"><div class="modal-card admin-card"><div class="panel-head"><h2>Panel administratora</h2><button class="close" id="closeAdmin">×</button></div><p class="notice">Tryb demonstracyjny — dane zapisują się tylko w tej przeglądarce. Panel nie jest zabezpieczony i nie obsługuje prawdziwych płatności ani zamówień.</p><div class="admin-stats" id="adminStats"></div><h3>Produkty i stany magazynowe</h3><div id="adminProducts"></div><h3>Ostatnie zamówienia demo</h3><div id="adminOrders"></div><button class="ghost" id="exportOrders" type="button">Eksportuj zamówienia CSV</button><p class="notice" id="adminExportMessage"></p></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -653,13 +647,11 @@ document.getElementById("signInBtn").onclick=async()=>{if(!supabaseClient){authM
 document.getElementById("signUpBtn").onclick=async()=>{if(!supabaseClient){authMessage.textContent="Najpierw skonfiguruj Supabase — instrukcja jest w pliku KONFIGURACJA-KONTA.txt.";return;}const email=document.getElementById("accountEmail").value.trim(),password=document.getElementById("accountPassword").value;if(!email||password.length<8){authMessage.textContent="Wpisz poprawny email i hasło (minimum 8 znaków).";return;}const {error}=await supabaseClient.auth.signUp({email,password});if(error){authMessage.textContent=error.message;}else{authMessage.textContent="Konto utworzone. Sprawdź email, aby potwierdzić rejestrację.";}};
 document.getElementById("signOutBtn").onclick=async()=>{if(supabaseClient)await supabaseClient.auth.signOut();setAccountUI(null);};
 
-// Wersja 6: profil, podgląd historii zamówień i lokalny panel katalogu (DEMO).
-const profileKeys=['profileName','profilePhone','profileStreet','profileZip','profileCity'];
-function loadProfile(){try{const d=JSON.parse(localStorage.getItem('naj-profile')||'{}');profileKeys.forEach(k=>{const el=document.getElementById(k);if(el)el.value=d[k]||'';});}catch(e){}}
-function saveProfile(){const d={};profileKeys.forEach(k=>d[k]=document.getElementById(k).value.trim());localStorage.setItem('naj-profile',JSON.stringify(d));document.getElementById('profileMessage').textContent='Dane zapisane na tym urządzeniu.';}
-document.getElementById('saveProfile').addEventListener('click',saveProfile);loadProfile();
+// Demo privacy: the account profile is not active and must not collect personal data.
+try{localStorage.removeItem('naj-profile');}catch(e){}
+// Local demo order history and catalog controls only; no customer profile is stored.
 function escapeHtml(value){return String(value??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
-function renderDemoOrders(){const box=document.getElementById('orderHistory');let orders=[];try{orders=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(e){}box.innerHTML=orders.length?'<p class="notice">Ostatnie zamówienia zapisane na tym urządzeniu:</p>'+orders.map(o=>`<div class="order-demo"><b>${escapeHtml(o.number)}</b> · ${escapeHtml(o.date)}<br>${escapeHtml(o.items)} · <strong>${escapeHtml(o.total)}</strong><br>Status: ${escapeHtml(o.status)}</div>`).join(''):'<div class="order-demo">Nie masz jeszcze zamówień. Zamówienia demonstracyjne pojawią się tutaj po wypełnieniu formularza.</div>';}
+function renderDemoOrders(){const box=document.getElementById('orderHistory');const orders=getDemoOrders();box.innerHTML=orders.length?'<p class="notice">Ostatnie zamówienia zapisane na tym urządzeniu:</p>'+orders.map(o=>`<div class="order-demo"><b>${escapeHtml(o.number)}</b> · ${escapeHtml(o.date)}<br>${escapeHtml(o.items)} · <strong>${escapeHtml(o.total)}</strong><br>Status: ${escapeHtml(o.status)}</div>`).join(''):'<div class="order-demo">Nie masz jeszcze zamówień. Zamówienia demonstracyjne pojawią się tutaj po wypełnieniu formularza.</div>';}
 renderDemoOrders();
 
 function renderAdmin(){
@@ -672,7 +664,17 @@ function renderAdmin(){
  };
  renderAdminStats();
 }
-function getDemoOrders(){try{return JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(e){return []}}
+function getDemoOrders(){
+ try{
+  const stored=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]');
+  if(!Array.isArray(stored))return [];
+  const safe=stored.filter(o=>o&&typeof o==='object').map(o=>{const {customer,...order}=o;return order});
+  if(safe.length!==stored.length||stored.some(o=>o&&Object.hasOwn(o,'customer'))){
+   localStorage.setItem('naj-demo-orders',JSON.stringify(safe));
+  }
+  return safe;
+ }catch(e){return []}
+}
 function renderAdminStats(){
  const orders=getDemoOrders(),total=orders.reduce((n,o)=>n+Number(String(o.total||'0').replace(',','.').replace(/[^\d.]/g,'')),0);
  const stock=products.reduce((n,p)=>n+Number(localStorage.getItem('naj-stock-'+p.id)??5),0);
@@ -732,8 +734,91 @@ document.getElementById('exportOrders').onclick=()=>{
    const items=cart.map(it=>{const p=products.find(x=>x.id===it.id);return {name:p.name.pl,size:it.size,color:it.color,price:p.price}});
    const subtotal=items.reduce((n,x)=>n+x.price,0);
    const total=subtotal;
-   let orders=[];try{orders=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]')}catch(_){}
-   const order={number:'DEMO-'+Date.now().toString().slice(-8),date:new Date().toLocaleString('pl-PL'),items:items.map(x=>x.name+' ('+x.size+')').join(', '),total:total.toFixed(2).replace('.',',')+' zł',subtotal:subtotal.toFixed(2).replace('.',',')+' zł',discount:'0,00 zł',status:'Zapisane lokalnie — demo',customer:{name:document.getElementById("orderName").value,email:document.getElementById("orderEmail").value,phone:document.getElementById("orderPhone").value,street:document.getElementById("orderStreet").value,zip:document.getElementById("orderZip").value,city:document.getElementById("orderCity").value,delivery:document.getElementById("orderDelivery").value,notes:document.getElementById("orderNotes").value}};
+   const orders=getDemoOrders();box.innerHTML=orders.length?'<p class="notice">Ostatnie zamówienia zapisane na tym urządzeniu:</p>'+orders.map(o=>`<div class="order-demo"><b>${escapeHtml(o.number)}</b> · ${escapeHtml(o.date)}<br>${escapeHtml(o.items)} · <strong>${escapeHtml(o.total)}</strong><br>Status: ${escapeHtml(o.status)}</div>`).join(''):'<div class="order-demo">Nie masz jeszcze zamówień. Zamówienia demonstracyjne pojawią się tutaj po wypełnieniu formularza.</div>';}
+renderDemoOrders();
+
+function renderAdmin(){
+ const box=document.getElementById('adminProducts');
+ box.innerHTML=products.map(p=>`<div class="admin-row"><div><b>${p.name.pl}</b><small>${p.category}</small></div><label><small>Cena zł</small><input type="number" min="0" step="0.01" data-price="${p.id}" value="${p.price.toFixed(2)}"></label><label><small>Stan demo</small><input type="number" min="0" step="1" data-stock="${p.id}" value="${localStorage.getItem('naj-stock-'+p.id)??'5'}"></label></div>`).join('')+'<button class="solid" id="saveCatalogDemo" style="margin-top:14px">Zapisz zmiany demo</button><p class="notice" id="adminMessage">Zmiany są lokalne i nie są publikowane w sklepie.</p>';
+ document.getElementById('saveCatalogDemo').onclick=()=>{
+  box.querySelectorAll('[data-price]').forEach(i=>{const p=products.find(x=>x.id===Number(i.dataset.price));if(p)p.price=Math.max(0,Number(i.value)||0)});
+  box.querySelectorAll('[data-stock]').forEach(i=>localStorage.setItem('naj-stock-'+i.dataset.stock,String(Math.max(0,parseInt(i.value||'0',10)))));
+  renderProducts();document.getElementById('adminMessage').textContent='Katalog demonstracyjny zapisany na tym urządzeniu.';renderAdminStats();
+ };
+ renderAdminStats();
+}
+function getDemoOrders(){
+ try{
+  const stored=JSON.parse(localStorage.getItem('naj-demo-orders')||'[]');
+  if(!Array.isArray(stored))return [];
+  const safe=stored.filter(o=>o&&typeof o==='object').map(o=>{const {customer,...order}=o;return order});
+  if(safe.length!==stored.length||stored.some(o=>o&&Object.hasOwn(o,'customer'))){
+   localStorage.setItem('naj-demo-orders',JSON.stringify(safe));
+  }
+  return safe;
+ }catch(e){return []}
+}
+function renderAdminStats(){
+ const orders=getDemoOrders(),total=orders.reduce((n,o)=>n+Number(String(o.total||'0').replace(',','.').replace(/[^\d.]/g,'')),0);
+ const stock=products.reduce((n,p)=>n+Number(localStorage.getItem('naj-stock-'+p.id)??5),0);
+ document.getElementById('adminStats').innerHTML=`<div class="admin-stat"><b>${products.length}</b><span>Produkty w katalogu</span></div><div class="admin-stat"><b>${orders.length}</b><span>Zamówienia demo</span></div><div class="admin-stat"><b>${stock}</b><span>Suma stanów demo</span></div>`;
+ const target=document.getElementById('adminOrders');
+ target.innerHTML=orders.length?orders.map(o=>`<div class="admin-order"><b>${escapeHtml(o.number||'Zamówienie demo')}</b> · ${escapeHtml(o.date||'')}<br>${escapeHtml(o.items||'')}<br><strong>${escapeHtml(o.total||'')}</strong><br><span class="muted">${escapeHtml(o.status||'Zapisane lokalnie')}</span></div>`).join(''):'<p class="notice">Brak zamówień demonstracyjnych na tym urządzeniu.</p>';
+}
+document.getElementById('adminOpen').onclick=()=>{renderAdmin();document.getElementById('adminModal').classList.add('open')};
+document.getElementById('closeAdmin').onclick=()=>document.getElementById('adminModal').classList.remove('open');
+document.getElementById('exportOrders').onclick=()=>{
+ const orders=getDemoOrders();if(!orders.length){document.getElementById('adminExportMessage').textContent='Brak zamówień do eksportu.';return;}
+ const rows=[['Numer','Data','Produkty','Kwota','Status'],...orders.map(o=>[o.number,o.date,o.items,o.total,o.status])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='naj-euszki-zamowienia-demo.csv';a.click();URL.revokeObjectURL(url);
+ document.getElementById('adminExportMessage').textContent='Przygotowano eksport lokalnych danych demo.';
+};
+
+
+// Ekran powitalny: grafika marki wyświetla się przy każdym wejściu na stronę.
+(function(){
+ const splash=document.getElementById('introSplash');
+ const enter=document.getElementById('introEnter');
+ const skip=document.getElementById('introSkip');
+ function openStore(){
+   if(!splash)return;
+   splash.style.transition='opacity .45s ease';
+   splash.style.opacity='0';
+   document.body.classList.remove('intro-open');
+   setTimeout(()=>splash.remove(),460);
+ }
+ enter?.addEventListener('click',openStore);
+ skip?.addEventListener('click',openStore);
+})();
+
+
+// V12 — formularz zamówienia demonstracyjnego; brak wysyłki do sklepu i płatności online.
+(function(){
+ const open=document.getElementById('checkout'), modal=document.getElementById('orderModal');
+ const close=document.getElementById('closeOrder'), form=document.getElementById('orderForm');
+ const summary=document.getElementById('orderSummary'), msg=document.getElementById('orderMessage');
+ function refreshSummary(){
+   if(!cart.length){summary.textContent='Koszyk jest pusty.';return;}
+   const lines=cart.map(it=>{const p=products.find(x=>x.id===it.id);return `<div>${p.name.pl} · ${it.size||'rozmiar nie wybrany'} · ${it.color||'kolor domyślny'} — ${p.price.toFixed(2).replace('.',',')} zł</div>`}).join('');
+   const subtotal=cart.reduce((n,it)=>n+products.find(p=>p.id===it.id).price,0);
+   const total=subtotal;
+   summary.innerHTML=lines+`<hr>Wartość produktów: ${subtotal.toFixed(2).replace('.',',')} zł<br><b>Razem: ${total.toFixed(2).replace('.',',')} zł</b>`;
+ }
+ open?.addEventListener('click',()=>{
+   if(!cart.length){alert('Dodaj najpierw produkt do koszyka.');return;}
+   refreshSummary();msg.textContent='';modal.classList.add('open');
+ });
+ close?.addEventListener('click',()=>modal.classList.remove('open'));
+ modal?.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('open')});
+ form?.addEventListener('submit',e=>{
+   e.preventDefault(); if(!form.reportValidity())return;
+   const items=cart.map(it=>{const p=products.find(x=>x.id===it.id);return {name:p.name.pl,size:it.size,color:it.color,price:p.price}});
+   const subtotal=items.reduce((n,x)=>n+x.price,0);
+   const total=subtotal;
+   const orders=getDemoOrders();
+   const order={number:'DEMO-'+Date.now().toString().slice(-8),date:new Date().toLocaleString('pl-PL'),items:items.map(x=>x.name+' ('+x.size+')').join(', '),total:total.toFixed(2).replace('.',',')+' zł',subtotal:subtotal.toFixed(2).replace('.',',')+' zł',discount:'0,00 zł',status:'Zapisane lokalnie — demo'};
    orders.unshift(order);localStorage.setItem('naj-demo-orders',JSON.stringify(orders));
    
    cart=[];renderCart();form.reset();msg.textContent='Zamówienie demonstracyjne zapisane na tym urządzeniu. Nie zostało wysłane do sprzedawcy ani opłacone.';
