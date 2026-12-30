@@ -99,3 +99,20 @@ assert.match(html, /alt="\$\{escapeHtml\(p\.name\.pl\)\}"/);
 assert.match(html, /<h3>\$\{escapeHtml\(p\.name\[lang\]\|\|p\.name\.pl\)\}<\/h3>/);
 assert.match(html, /<p>\$\{escapeHtml\(p\.desc\[lang\]\|\|p\.desc\.pl\)\}<\/p>/);
 assert.match(html, /Rozmiar: \$\{escapeHtml\(item\.size\|\|"nie wybrano"\)\}/);
+
+
+// Spreadsheet export guard: localStorage values are untrusted and must not
+// become executable formulas when the demo CSV is opened in an office suite.
+assert.match(html, /function safeCsvCell\(value\)/);
+assert.equal((html.match(/safeCsvCell\(v\)\.replace/g) || []).length, 2);
+
+const csvCellStart = html.indexOf("function safeCsvCell(value){");
+const csvCellEnd = html.indexOf("\n}", csvCellStart) + 2;
+assert.ok(csvCellStart >= 0 && csvCellEnd > csvCellStart, "CSV cell sanitizer must exist");
+const csvCellSource = html.slice(csvCellStart, csvCellEnd);
+const safeCsvCell = vm.runInNewContext("(" + csvCellSource + ")", {});
+assert.equal(safeCsvCell('=HYPERLINK("https://evil.invalid")'), '\'=HYPERLINK("https://evil.invalid")');
+assert.equal(safeCsvCell("  +1+1"), "'  +1+1");
+assert.equal(safeCsvCell("@SUM(A1:A2)"), "'@SUM(A1:A2)");
+assert.equal(safeCsvCell("ordinary text"), "ordinary text");
+assert.equal(safeCsvCell("123.45"), "123.45");
