@@ -664,12 +664,17 @@ function safeHttpsUrl(value){
   return url.href;
  }catch(e){return ""}
 }
+function safeStockValue(productId){
+ const raw=localStorage.getItem("naj-stock-"+String(productId));
+ const parsed=Number.parseInt(typeof raw==="string"?raw:"5",10);
+ return Number.isSafeInteger(parsed)&&parsed>=0&&parsed<=1000000?String(parsed):"5";
+}
 function renderDemoOrders(){const box=document.getElementById('orderHistory');const orders=getDemoOrders();box.innerHTML=orders.length?'<p class="notice">Ostatnie zamówienia zapisane na tym urządzeniu:</p>'+orders.map(o=>`<div class="order-demo"><b>${escapeHtml(o.number)}</b> · ${escapeHtml(o.date)}<br>${escapeHtml(o.items)} · <strong>${escapeHtml(o.total)}</strong><br>Status: ${escapeHtml(o.status)}</div>`).join(''):'<div class="order-demo">Nie masz jeszcze zamówień. Zamówienia demonstracyjne pojawią się tutaj po wypełnieniu formularza.</div>';}
 renderDemoOrders();
 
 function renderAdmin(){
  const box=document.getElementById('adminProducts');
- box.innerHTML=products.map(p=>`<div class="admin-row"><div><b>${escapeHtml(p.name.pl)}</b><small>${escapeHtml(p.category)}</small></div><label><small>Cena zł</small><input type="number" min="0" step="0.01" data-price="${p.id}" value="${p.price.toFixed(2)}"></label><label><small>Stan demo</small><input type="number" min="0" step="1" data-stock="${p.id}" value="${localStorage.getItem('naj-stock-'+p.id)??'5'}"></label></div>`).join('')+'<button class="solid" id="saveCatalogDemo" style="margin-top:14px">Zapisz zmiany demo</button><p class="notice" id="adminMessage">Zmiany są lokalne i nie są publikowane w sklepie.</p>';
+ box.innerHTML=products.map(p=>`<div class="admin-row"><div><b>${escapeHtml(p.name.pl)}</b><small>${escapeHtml(p.category)}</small></div><label><small>Cena zł</small><input type="number" min="0" step="0.01" data-price="${p.id}" value="${p.price.toFixed(2)}"></label><label><small>Stan demo</small><input type="number" min="0" step="1" data-stock="${p.id}" value="${safeStockValue(p.id)}"></label></div>`).join('')+'<button class="solid" id="saveCatalogDemo" style="margin-top:14px">Zapisz zmiany demo</button><p class="notice" id="adminMessage">Zmiany są lokalne i nie są publikowane w sklepie.</p>';
  document.getElementById('saveCatalogDemo').onclick=()=>{
   box.querySelectorAll('[data-price]').forEach(i=>{const p=products.find(x=>x.id===Number(i.dataset.price));if(p)p.price=Math.max(0,Number(i.value)||0)});
   box.querySelectorAll('[data-stock]').forEach(i=>localStorage.setItem('naj-stock-'+i.dataset.stock,String(Math.max(0,parseInt(i.value||'0',10)))));
@@ -752,7 +757,7 @@ renderDemoOrders();
 
 function renderAdmin(){
  const box=document.getElementById('adminProducts');
- box.innerHTML=products.map(p=>`<div class="admin-row"><div><b>${escapeHtml(p.name.pl)}</b><small>${escapeHtml(p.category)}</small></div><label><small>Cena zł</small><input type="number" min="0" step="0.01" data-price="${p.id}" value="${p.price.toFixed(2)}"></label><label><small>Stan demo</small><input type="number" min="0" step="1" data-stock="${p.id}" value="${localStorage.getItem('naj-stock-'+p.id)??'5'}"></label></div>`).join('')+'<button class="solid" id="saveCatalogDemo" style="margin-top:14px">Zapisz zmiany demo</button><p class="notice" id="adminMessage">Zmiany są lokalne i nie są publikowane w sklepie.</p>';
+ box.innerHTML=products.map(p=>`<div class="admin-row"><div><b>${escapeHtml(p.name.pl)}</b><small>${escapeHtml(p.category)}</small></div><label><small>Cena zł</small><input type="number" min="0" step="0.01" data-price="${p.id}" value="${p.price.toFixed(2)}"></label><label><small>Stan demo</small><input type="number" min="0" step="1" data-stock="${p.id}" value="${safeStockValue(p.id)}"></label></div>`).join('')+'<button class="solid" id="saveCatalogDemo" style="margin-top:14px">Zapisz zmiany demo</button><p class="notice" id="adminMessage">Zmiany są lokalne i nie są publikowane w sklepie.</p>';
  document.getElementById('saveCatalogDemo').onclick=()=>{
   box.querySelectorAll('[data-price]').forEach(i=>{const p=products.find(x=>x.id===Number(i.dataset.price));if(p)p.price=Math.max(0,Number(i.value)||0)});
   box.querySelectorAll('[data-stock]').forEach(i=>localStorage.setItem('naj-stock-'+i.dataset.stock,String(Math.max(0,parseInt(i.value||'0',10)))));
