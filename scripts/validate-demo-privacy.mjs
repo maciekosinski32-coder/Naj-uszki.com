@@ -88,3 +88,14 @@ for (const invalidValue of ["{not-json", JSON.stringify({ customer: { email: "x@
 }
 
 console.log("Demo order privacy QA: static checks and runtime sanitization passed.");
+
+
+// Regression guard: catalog-originated values are always escaped before HTML
+// interpolation, and image sources must resolve to HTTPS URLs only.
+assert.match(html, /function safeHttpsUrl\(value\)/);
+assert.match(html, /url\.protocol!==["']https:/);
+assert.match(html, /src="\$\{escapeHtml\(safeHttpsUrl\(p\.image\)\)\}"/);
+assert.match(html, /alt="\$\{escapeHtml\(p\.name\.pl\)\}"/);
+assert.match(html, /<h3>\$\{escapeHtml\(p\.name\[lang\]\|\|p\.name\.pl\)\}<\/h3>/);
+assert.match(html, /<p>\$\{escapeHtml\(p\.desc\[lang\]\|\|p\.desc\.pl\)\}<\/p>/);
+assert.match(html, /Rozmiar: \$\{escapeHtml\(item\.size\|\|"nie wybrano"\)\}/);
