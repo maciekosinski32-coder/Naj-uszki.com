@@ -153,5 +153,6 @@ assert.equal(helperContext.safeStockValue(3), "5", "missing stock defaults safel
 assert.equal(helperContext.safeCsvCell(" =HYPERLINK(\"https://evil.example\")").startsWith("'"), true);
 assert.equal(helperContext.safeCsvCell("\t=1+1").startsWith("'"), true);
 assert.equal(helperContext.safeCsvCell("ordinary product").startsWith("'"), false);
-assert.equal((html.match(/data-stock="\$\{safeStockValue\(p\.id\)\}"/g) || []).length, 2);
+// data-stock is the product ID; the editable value must come only from the sanitized helper.
+assert.equal((html.match(/data-stock="\$\{p\.id\}" value="\$\{safeStockValue\(p\.id\)\}"/g) || []).length, 2);
 assert.doesNotMatch(html, /value="\$\{localStorage\.getItem\('naj-stock-'/);
