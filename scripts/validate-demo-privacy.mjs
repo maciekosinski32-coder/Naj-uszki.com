@@ -116,3 +116,42 @@ assert.equal(safeCsvCell("  +1+1"), "'  +1+1");
 assert.equal(safeCsvCell("@SUM(A1:A2)"), "'@SUM(A1:A2)");
 assert.equal(safeCsvCell("ordinary text"), "ordinary text");
 assert.equal(safeCsvCell("123.45"), "123.45");
+
+
+// Evaluate the real storefront helpers against hostile browser-local values.
+const helperStart = html.indexOf("function escapeHtml(value)");
+const helperEnd = html.indexOf("function renderDemoOrders()", helperStart);
+assert.ok(helperStart >= 0 && helperEnd > helperStart, "Storefront security helpers must exist");
+const helperSource = html.slice(helperStart, helperEnd);
+const helperContext = vm.runInNewContext(
+  helperSource + "\n({ escapeHtml, safeCsvCell, safeHttpsUrl, safeStockValue })",
+  {
+    URL,
+    window: { location: { href: "https://naj-uszki.example/" } },
+    localStorage: {
+      getItem(key) {
+        return key === "naj-stock-2" ? '7" autofocus onfocus="alert(1)' : null;
+      },
+    },
+  },
+);
+assert.equal(
+  helperContext.escapeHtml('<img src=x onerror="alert(1)">'),
+  '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;',
+);
+assert.equal(helperContext.safeHttpsUrl("https://cdn.example/image.jpg"), "https://cdn.example/image.jpg");
+for (const unsafeUrl of [
+  "javascript:alert(1)",
+  "data:text/html,<script>alert(1)</script>",
+  "http://cdn.example/image.jpg",
+  "https://user:pass@cdn.example/image.jpg",
+]) {
+  assert.equal(helperContext.safeHttpsUrl(unsafeUrl), "", "unsafe image URL must be rejected");
+}
+assert.equal(helperContext.safeStockValue(2), "7", "tampered localStorage is reduced to a numeric attribute value");
+assert.equal(helperContext.safeStockValue(3), "5", "missing stock defaults safely");
+assert.equal(helperContext.safeCsvCell(" =HYPERLINK(\"https://evil.example\")").startsWith("'"), true);
+assert.equal(helperContext.safeCsvCell("\t=1+1").startsWith("'"), true);
+assert.equal(helperContext.safeCsvCell("ordinary product").startsWith("'"), false);
+assert.equal((html.match(/data-stock="\$\{safeStockValue\(p\.id\)\}"/g) || []).length, 2);
+assert.doesNotMatch(html, /value="\$\{localStorage\.getItem\('naj-stock-'/);
