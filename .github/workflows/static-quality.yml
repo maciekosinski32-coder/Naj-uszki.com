@@ -56,3 +56,6 @@ jobs:
           for file in "${php_files[@]}"; do
             php -l "$file"
           done
+
+      - name: Test privacy-safe OSA Core WooCommerce adapter
+        run: php tests/test-osa-core-integration.php

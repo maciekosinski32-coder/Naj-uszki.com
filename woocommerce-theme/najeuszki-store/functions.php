@@ -55,3 +55,6 @@ function najeuszki_store_seed_product_categories() {
     }
 }
 add_action('init', 'najeuszki_store_seed_product_categories', 30);
+
+// Optional OSA Core bridge: server-side order telemetry only.
+require_once get_template_directory() . '/inc/osa-core.php';
