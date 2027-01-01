@@ -88,3 +88,71 @@ for (const invalidValue of ["{not-json", JSON.stringify({ customer: { email: "x@
 }
 
 console.log("Demo order privacy QA: static checks and runtime sanitization passed.");
+
+
+// Regression guard: catalog-originated values are always escaped before HTML
+// interpolation, and image sources must resolve to HTTPS URLs only.
+assert.match(html, /function safeHttpsUrl\(value\)/);
+assert.match(html, /url\.protocol!==["']https:/);
+assert.match(html, /src="\$\{escapeHtml\(safeHttpsUrl\(p\.image\)\)\}"/);
+assert.match(html, /alt="\$\{escapeHtml\(p\.name\.pl\)\}"/);
+assert.match(html, /<h3>\$\{escapeHtml\(p\.name\[lang\]\|\|p\.name\.pl\)\}<\/h3>/);
+assert.match(html, /<p>\$\{escapeHtml\(p\.desc\[lang\]\|\|p\.desc\.pl\)\}<\/p>/);
+assert.match(html, /Rozmiar: \$\{escapeHtml\(item\.size\|\|"nie wybrano"\)\}/);
+
+
+// Spreadsheet export guard: localStorage values are untrusted and must not
+// become executable formulas when the demo CSV is opened in an office suite.
+assert.match(html, /function safeCsvCell\(value\)/);
+assert.equal((html.match(/safeCsvCell\(v\)\.replace/g) || []).length, 2);
+
+const csvCellStart = html.indexOf("function safeCsvCell(value){");
+const csvCellEnd = html.indexOf("\n}", csvCellStart) + 2;
+assert.ok(csvCellStart >= 0 && csvCellEnd > csvCellStart, "CSV cell sanitizer must exist");
+const csvCellSource = html.slice(csvCellStart, csvCellEnd);
+const safeCsvCell = vm.runInNewContext("(" + csvCellSource + ")", {});
+assert.equal(safeCsvCell('=HYPERLINK("https://evil.invalid")'), '\'=HYPERLINK("https://evil.invalid")');
+assert.equal(safeCsvCell("  +1+1"), "'  +1+1");
+assert.equal(safeCsvCell("@SUM(A1:A2)"), "'@SUM(A1:A2)");
+assert.equal(safeCsvCell("ordinary text"), "ordinary text");
+assert.equal(safeCsvCell("123.45"), "123.45");
+
+
+// Evaluate the real storefront helpers against hostile browser-local values.
+const helperStart = html.indexOf("function escapeHtml(value)");
+const helperEnd = html.indexOf("function renderDemoOrders()", helperStart);
+assert.ok(helperStart >= 0 && helperEnd > helperStart, "Storefront security helpers must exist");
+const helperSource = html.slice(helperStart, helperEnd);
+const helperContext = vm.runInNewContext(
+  helperSource + "\n({ escapeHtml, safeCsvCell, safeHttpsUrl, safeStockValue })",
+  {
+    URL,
+    window: { location: { href: "https://naj-uszki.example/" } },
+    localStorage: {
+      getItem(key) {
+        return key === "naj-stock-2" ? '7" autofocus onfocus="alert(1)' : null;
+      },
+    },
+  },
+);
+assert.equal(
+  helperContext.escapeHtml('<img src=x onerror="alert(1)">'),
+  '&lt;img src=x onerror=&quot;alert(1)&quot;&gt;',
+);
+assert.equal(helperContext.safeHttpsUrl("https://cdn.example/image.jpg"), "https://cdn.example/image.jpg");
+for (const unsafeUrl of [
+  "javascript:alert(1)",
+  "data:text/html,<script>alert(1)</script>",
+  "http://cdn.example/image.jpg",
+  "https://user:pass@cdn.example/image.jpg",
+]) {
+  assert.equal(helperContext.safeHttpsUrl(unsafeUrl), "", "unsafe image URL must be rejected");
+}
+assert.equal(helperContext.safeStockValue(2), "7", "tampered localStorage is reduced to a numeric attribute value");
+assert.equal(helperContext.safeStockValue(3), "5", "missing stock defaults safely");
+assert.equal(helperContext.safeCsvCell(" =HYPERLINK(\"https://evil.example\")").startsWith("'"), true);
+assert.equal(helperContext.safeCsvCell("\t=1+1").startsWith("'"), true);
+assert.equal(helperContext.safeCsvCell("ordinary product").startsWith("'"), false);
+// data-stock is the product ID; the editable value must come only from the sanitized helper.
+assert.equal((html.match(/data-stock="\$\{p\.id\}" value="\$\{safeStockValue\(p\.id\)\}"/g) || []).length, 2);
+assert.doesNotMatch(html, /value="\$\{localStorage\.getItem\('naj-stock-'/);
