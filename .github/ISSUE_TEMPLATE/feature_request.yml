@@ -1,0 +1,33 @@
+name: Propozycja usprawnienia
+description: Nowa funkcja, treść lub poprawa strony.
+title: "[FEATURE] "
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Jaka potrzeba lub problem stoi za propozycją?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proponowana zmiana
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Jak sprawdzimy, że zmiana jest gotowa?
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Wpływ na użytkowników, treści i istniejące funkcje
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Prywatność
+      options:
+        - label: Nie dołączam sekretów ani danych osobowych.
+          required: true
